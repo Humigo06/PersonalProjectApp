@@ -18,7 +18,7 @@ def register():
 
         # Basic input validation
         if not username or not email or not password:
-            flask("Please fill out all fields.", "error")
+            flash("Please fill out all fields.", "error")
             return redirect(url_for("auth.register"))
 
         if len(password) < 8:
