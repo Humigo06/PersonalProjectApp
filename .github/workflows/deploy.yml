@@ -17,6 +17,7 @@ env:
   PYTHON_VERSION: "3.12"
   CLOUD_RUN_SERVICE: ${{ vars.CLOUD_RUN_SERVICE || 'personal-project-app' }}
   CLOUD_RUN_REGION: ${{ vars.CLOUD_RUN_REGION || 'us-central1' }}
+  CLOUD_RUN_IMAGE: us-central1-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/project-hub-images/project-hub:latest
 
 jobs:
   test:
@@ -68,10 +69,17 @@ jobs:
       - name: Set up Google Cloud CLI
         uses: google-github-actions/setup-gcloud@v2
 
+      - name: Build and push container image
+        run: |
+          gcloud builds submit \
+            --tag="$CLOUD_RUN_IMAGE" \
+            --project="$GCP_PROJECT_ID" \
+            .
+
       - name: Run database migrations
         run: |
           gcloud run jobs deploy "${CLOUD_RUN_SERVICE}-migrate" \
-            --source=. \
+            --image="$CLOUD_RUN_IMAGE" \
             --project="$GCP_PROJECT_ID" \
             --region="$CLOUD_RUN_REGION" \
             --set-secrets="DATABASE_URL=DATABASE_URL:latest,SECRET_KEY=SECRET_KEY:latest" \
@@ -84,7 +92,7 @@ jobs:
       - name: Deploy to Cloud Run
         run: |
           gcloud run deploy "$CLOUD_RUN_SERVICE" \
-            --source=. \
+            --image="$CLOUD_RUN_IMAGE" \
             --project="$GCP_PROJECT_ID" \
             --region="$CLOUD_RUN_REGION" \
             --allow-unauthenticated \
