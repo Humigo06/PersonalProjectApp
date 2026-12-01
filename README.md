@@ -21,6 +21,10 @@ Search and filtering, project links, and progress updates are not available in t
 - **Local development:** Docker, Docker Compose, and the Python slim Docker image
 - **External APIs:** None
 
+## Access
+
+The instructions below outline how to locally install the application. A cloud version is available through this link: https://project-hub-155425294414.us-central1.run.app
+
 ## Installation
 
 ### Prerequisites
