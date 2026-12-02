@@ -95,6 +95,8 @@ class ProgressUpdate(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     content = db.Column(db.Text, nullable=False)
 
+    is_system = db.Column(db.Boolean, default=False, nullable=False)
+
     created_at = db.Column(
         db.DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
