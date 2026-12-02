@@ -3,7 +3,7 @@ from flask_login import login_user, login_required, current_user, logout_user
 from sqlalchemy.exc import IntegrityError
 
 from . import db
-from .models import User, Collection, Project
+from .models import User, Collection, Project, ProgressUpdate
 
 
 auth = Blueprint("auth",__name__)
@@ -137,7 +137,16 @@ def create_project():
         )
 
         db.session.add(project)
-        db. session.commit()
+        db.session.flush()
+
+        initial_update = ProgressUpdate(
+            content="Project created.",
+            is_system=True,
+            project_id=project.id
+        )
+
+        db.session.add(initial_update)
+        db.session.commit()
 
         flash("Project created successfully!", "success")
         return redirect(url_for("auth.library"))
@@ -234,6 +243,37 @@ def delete_project(project_id):
 
     flash("Project deleted successfully!", "success")
     return redirect(url_for("auth.library"))
+
+
+@auth.route("/projects/<int:project_id>/updates", methods=["POST"])
+@login_required
+def add_progress_update(project_id):
+    project = Project.query.filter_by(
+        id=project_id,
+        user_id=current_user.id
+    ).first_or_404()
+
+    content = request.form.get("content", "").strip()
+
+    if not content:
+        flash("Progress update cannot be empty.", "error")
+        return redirect(
+            url_for("auth.project_detail", project_id=project.id)
+        )
+
+    update = ProgressUpdate(
+        content=content,
+        is_system=False,
+        project_id=project.id
+    )
+
+    db.session.add(update)
+    db.session.commit()
+
+    flash("Progress update added!", "success")
+    return redirect(
+        url_for("auth.project_detail", project_id=project.id)
+    )
 
 @auth.route("/collections/new", methods=["GET", "POST"])
 @login_required

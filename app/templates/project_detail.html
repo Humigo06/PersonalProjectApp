@@ -52,8 +52,50 @@
     </section>
 
     <section class="detail-section">
-        <h2>Progress History</h2>
-        <p class="muted-text">No progress updates yet.</p>
-    </section>
+    <h2>Progress History</h2>
+
+    <form method="POST"
+        action="{{ url_for('auth.add_progress_update', project_id=project.id) }}"
+        class="progress-form">
+
+        <label for="content">Add an update</label>
+
+        <textarea
+            id="content"
+            name="content"
+            rows="3"
+            placeholder="What have you worked on?"
+            required
+        ></textarea>
+
+        <button type="submit">Add Update</button>
+    </form>
+
+    <div class="progress-timeline">
+        {% if project.updates %}
+            {% for update in project.updates %}
+                <div class="timeline-entry {% if update.is_system %}system-update{% else %}manual-update{% endif %}">
+
+                    <div class="timeline-entry-content">
+                        <p>{{ update.content }}</p>
+
+                        <span class="timeline-date">
+                            {{ update.created_at.strftime("%b %d, %Y at %I:%M %p") }}
+                        </span>
+                    </div>
+
+                    {% if update.is_system %}
+                        <span class="timeline-label">System</span>
+                    {% else %}
+                        <span class="timeline-label">Update</span>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="muted-text">No progress updates yet.</p>
+        {% endif %}
+    </div>
+</section>
 </div>
 {% endblock %}
