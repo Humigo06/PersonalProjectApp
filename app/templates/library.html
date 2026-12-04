@@ -62,75 +62,73 @@
     </a>
 </div>
 
+{% set filters_active = search_query or selected_collection or selected_status %}
+
 {% for collection in collections %}
-    <section class="collection-section">
-        <div class="collection-heading">
-            <h3>{{ collection.name }}</h3>
+    {% set collection_projects = projects | selectattr("collection_id", "equalto", collection.id) | list %}
 
-            {% if not collection.is_default %}
-                <div class="collection-actions">
-                    <a href="{{ url_for('auth.edit_collection', collection_id=collection.id) }}">
-                        Rename
-                    </a>
+    {% if collection_projects or not filters_active %}
+        <section class="collection-section">
+            <div class="collection-heading">
+                <h3>{{ collection.name }}</h3>
 
-                    <form method="POST"
-                        action="{{ url_for('auth.delete_collection', collection_id=collection.id) }}"
-                        onsubmit="return confirm('Are you sure you want to delete this collection?');">
-                        <button class="button-danger-small" type="submit">
-                            Delete
-                        </button>
-                    </form>
-                </div>
-            {% endif %}
-        </div>
+                {% if not collection.is_default %}
+                    <div class="collection-actions">
+                        <a href="{{ url_for('auth.edit_collection', collection_id=collection.id) }}">Rename</a>
 
-        {% set collection_projects = projects | selectattr("collection_id", "equalto", collection.id) | list %}
-
-        {% if collection_projects %}
-            <div class="project-grid">
-                {% for project in collection_projects %}
-                    <div class="project-card">
-                        <div class="project-card-heading">
-                            <h4>
-                                <a href="{{ url_for('auth.project_detail', project_id=project.id) }}">
-                                    {{ project.name }}
-                                </a>
-                            </h4>
-
-                            <span class="status status-{{ project.status }}">
-                                {{ project.status | title }}
-                            </span>
-                        </div>
-
-                        {% if project.description %}
-                            <div class="description-container">
-                                <p class="project-description">
-                                    {{ project.description }}
-                                </p>
-
-                                <button
-                                    type="button"
-                                    class="description-toggle"
-                                    onclick="toggleDescription(this)">
-                                    Read more
-                                </button>
-                            </div>    
-                        {% else %}
-                            <p class="muted-text">No description provided.</p>
-                        {% endif %}
+                        <form method="POST"
+                            action="{{ url_for('auth.delete_collection', collection_id=collection.id) }}"
+                            onsubmit="return confirm('Are you sure you want to delete this collection?');">
+                            <button class="button-danger-small" type="submit">Delete</button>
+                        </form>
                     </div>
-                {% endfor %}
+                {% endif %}
             </div>
-        {% else %}
-            <p class="empty-message">
-                No projects in this collection yet.
-            </p>
-        {% endif %}
-    </section>
-{% else %}
+
+            {% if collection_projects %}
+                <div class="project-grid">
+                    {% for project in collection_projects %}
+                        <div class="project-card">
+                            <div class="project-card-heading">
+                                <h4>
+                                    <a href="{{ url_for('auth.project_detail', project_id=project.id) }}">
+                                        {{ project.name }}
+                                    </a>
+                                </h4>
+
+                                <span class="status status-{{ project.status }}">
+                                    {{ project.status | title }}
+                                </span>
+                            </div>
+
+                            {% if project.description %}
+                                <div class="description-container">
+                                    <p class="project-description">{{ project.description }}</p>
+                                    <button type="button" class="description-toggle"
+                                        onclick="toggleDescription(this)">Read more</button>
+                                </div>
+                            {% else %}
+                                <p class="muted-text">No description provided.</p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty-message">No projects in this collection yet.</p>
+            {% endif %}
+        </section>
+    {% endif %}
+{% endfor %}
+
+{% if filters_active and not projects %}
+    <div class="empty-library">
+        <h3>No matching projects</h3>
+        <p>Try adjusting your search or filters.</p>
+    </div>
+{% elif not filters_active and not projects %}
     <div class="empty-library">
         <h3>Your library is empty</h3>
         <p>Create a project or collection to get started.</p>
     </div>
-{% endfor %}
+{% endif %}
 {% endblock %}
