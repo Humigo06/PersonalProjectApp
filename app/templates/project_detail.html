@@ -49,9 +49,37 @@
     <section class="detail-section">
         <h2>Project Links</h2>
 
+        <div class="project-links">
+            {% if project.links %}
+                {% for link in project.links %}
+                    <details class="project-link">
+                        <summary>
+                            {{ link.label or "Unnamed Link" }}
+                        </summary>
+
+                        <div class="project-link-address">
+                            <a href="{{ link.url }}"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                {{ link.url }}
+                            </a>
+                        </div>
+                    </details>
+                {% endfor %}
+            {% else %}
+                <p class="muted-text">No links added yet.</p>
+            {% endif %}
+        </div>
+
+        <button type="button" id="show-link-form">
+            + Add Link
+        </button>
+
         <form method="POST"
             action="{{ url_for('auth.add_project_link', project_id=project.id) }}"
-            class="project-link-form">
+            class="project-link-form"
+            id="project-link-form"
+            hidden>
 
             <div>
                 <label for="link-label">Link name</label>
@@ -74,27 +102,13 @@
                 >
             </div>
 
-            <button type="submit">Add Link</button>
+            <div class="project-link-form-actions">
+                <button type="submit">Save Link</button>
+                <button type="button" id="cancel-link-form">
+                    Cancel
+                </button>
+            </div>
         </form>
-
-        <div class="project-links">
-            {% if project.links %}
-                {% for link in project.links %}
-                    <div class="project-link">
-                        <div>
-                            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
-                                {{ link.label or link.url }}
-                            </a>
-                            {% if link.label %}
-                                <p class="muted-text">{{ link.url }}</p>
-                            {% endif %}
-                        </div>
-                    </div>
-                {% endfor %}
-            {% else %}
-                <p class="muted-text">No links added yet.</p>
-            {% endif %}
-        </div>
     </section>
 
     <section class="detail-section">
@@ -243,6 +257,22 @@
             text.hidden = false;
             editButton.hidden = false;
         });
+    });
+
+    // Toggle the add project link form
+    const showLinkButton = document.getElementById("show-link-form");
+    const cancelLinkButton = document.getElementById("cancel-link-form");
+    const linkForm = document.getElementById("project-link-form");
+
+    showLinkButton.addEventListener("click", function () {
+        linkForm.hidden = false;
+        showLinkButton.hidden = true;
+    });
+
+    cancelLinkButton.addEventListener("click", function () {
+        linkForm.reset();
+        linkForm.hidden = true;
+        showLinkButton.hidden = false;
     });
 </script>
 
