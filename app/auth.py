@@ -398,6 +398,44 @@ def add_project_link(project_id):
         url_for("auth.project_detail", project_id=project.id)
     )
 
+@auth.route(
+    "/projects/<int:project_id>/links/<int:link_id>/edit",
+    methods=["POST"]
+)
+@login_required
+def edit_project_link(project_id, link_id):
+    project = Project.query.filter_by(
+        id=project_id,
+        user_id=current_user.id
+    ).first_or_404()
+
+    link = ProjectLink.query.filter_by(
+        id=link_id,
+        project_id=project.id
+    ).first_or_404()
+
+    label = request.form.get("label", "").strip()
+    url = request.form.get("url", "").strip()
+
+    if not url:
+        flash("A URL is required.", "error")
+        return redirect(
+            url_for("auth.project_detail", project_id=project.id)
+        )
+
+    if not url.startswith(("http://", "https://")):
+        url = "https://" + url
+
+    link.label = label or None
+    link.url = url
+
+    db.session.commit()
+
+    flash("Project link updated successfully!", "success")
+    return redirect(
+        url_for("auth.project_detail", project_id=project.id)
+    )
+
 @auth.route("/collections/new", methods=["GET", "POST"])
 @login_required
 def create_collection():
