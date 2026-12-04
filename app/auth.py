@@ -83,9 +83,37 @@ def logout():
 @auth.route("/library")
 @login_required
 def library():
-    projects = Project.query.filter_by(
+    search_query = request.args.get("search", "").strip()
+    selected_collection = request.args.get("collection", type=int)
+    selected_status = request.args.get("status", "")
+
+    projects_query = Project.query.filter_by(
         user_id=current_user.id
-    ).order_by(Project.name.asc()).all()
+    )
+
+    # Search by project name
+    if search_query:
+        projects_query = projects_query.filter(
+            Project.name.ilike(f"%{search_query}%")
+        )
+
+    # Filter by collection
+    if selected_collection:
+        projects_query = projects_query.filter_by(
+            collection_id=selected_collection
+        )
+
+    # Filter by status
+    valid_statuses = ["idea", "active", "paused", "completed"]
+
+    if selected_status in valid_statuses:
+        projects_query = projects_query.filter_by(
+            status=selected_status
+        )
+    else:
+        selected_status = ""
+
+    projects = projects_query.order_by(Project.name.asc()).all()
 
     collections = Collection.query.filter_by(
         user_id=current_user.id
@@ -94,7 +122,10 @@ def library():
     return render_template(
         "library.html",
         projects=projects,
-        collections=collections
+        collections=collections,
+        search_query=search_query,
+        selected_collection=selected_collection,
+        selected_status=selected_status
     )
 
 @auth.route("/projects/new", methods=["GET", "POST"])
