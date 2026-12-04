@@ -83,7 +83,7 @@ def logout():
 @auth.route("/account/delete", methods=["POST"])
 @login_required
 def delete_account():
-    user = current_user
+    user = User.query.get(current_user.id)
     password = request.form.get("password", "")
 
     if not user.check_password(password):
