@@ -164,9 +164,15 @@ def project_detail(project_id):
         user_id=current_user.id
     ).first_or_404()
 
+    sorted_links = sorted(
+    project.links,
+    key=lambda link: (not bool(link.label), (link.label or "").lower())
+    )
+
     return render_template(
         "project_detail.html",
-        project=project
+        project=project,
+        sorted_links=sorted_links
     )
 
 @auth.route("/projects/<int:project_id>/edit", methods=["GET", "POST"])

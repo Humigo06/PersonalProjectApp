@@ -51,7 +51,7 @@
 
         <div class="project-links">
             {% if project.links %}
-                {% for link in project.links %}
+                {% for link in sorted_links %}
                     <details class="project-link">
                         <summary>
                             {{ link.label or "Unnamed Link" }}
