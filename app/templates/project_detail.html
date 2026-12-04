@@ -85,7 +85,27 @@
                     data-system="{{ 'true' if update.is_system else 'false' }}">
 
                     <div class="timeline-entry-content">
-                        <p>{{ update.content }}</p>
+                        <p class="update-text">{{ update.content }}</p>
+
+                        {% if not update.is_system %}
+                            <form
+                                class="inline-edit-form"
+                                method="POST"
+                                action="{{ url_for(
+                                    'auth.edit_progress_update',
+                                    project_id=project.id,
+                                    update_id=update.id
+                                ) }}"
+                                hidden
+                            >
+                                <textarea name="content" rows="3" required>{{ update.content }}</textarea>
+
+                                <div class="inline-edit-actions">
+                                    <button type="submit">Save</button>
+                                    <button type="button" class="cancel-edit">Cancel</button>
+                                </div>
+                            </form>
+                        {% endif %}
 
                         <span class="timeline-date">
                             {{ update.created_at | localdatetime }}
@@ -97,6 +117,10 @@
                     {% else %}
                         <div class="timeline-entry-actions">
                             <span class="timeline-label">Update</span>
+
+                            <button type="button" class="button-small edit-update">
+                                Edit
+                            </button>
 
                             <form method="POST"
                                 action="{{ url_for(
@@ -139,6 +163,39 @@
             } else {
                 entry.style.display = "";
             }
+        });
+    });
+
+    // Inline progress update editing
+    const editButtons = document.querySelectorAll(".edit-update");
+
+    editButtons.forEach(button => {
+        button.addEventListener("click", function () {
+            const entry = this.closest(".timeline-entry");
+            const text = entry.querySelector(".update-text");
+            const form = entry.querySelector(".inline-edit-form");
+
+            text.hidden = true;
+            form.hidden = false;
+
+            form.querySelector("textarea").focus();
+            this.hidden = true;
+        });
+    });
+
+    const cancelButtons = document.querySelectorAll(".cancel-edit");
+
+    cancelButtons.forEach(button => {
+        button.addEventListener("click", function () {
+            const entry = this.closest(".timeline-entry");
+            const text = entry.querySelector(".update-text");
+            const form = entry.querySelector(".inline-edit-form");
+            const editButton = entry.querySelector(".edit-update");
+
+            form.querySelector("textarea").value = text.textContent;
+            form.hidden = true;
+            text.hidden = false;
+            editButton.hidden = false;
         });
     });
 </script>

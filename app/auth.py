@@ -321,6 +321,49 @@ def delete_progress_update(project_id, update_id):
         url_for("auth.project_detail", project_id=project.id)
     )
 
+@auth.route(
+    "/projects/<int:project_id>/updates/<int:update_id>/edit",
+    methods=["GET", "POST"]
+)
+@login_required
+def edit_progress_update(project_id, update_id):
+    project = Project.query.filter_by(
+        id=project_id,
+        user_id=current_user.id
+    ).first_or_404()
+
+    update = ProgressUpdate.query.filter_by(
+        id=update_id,
+        project_id=project.id,
+        is_system=False
+    ).first_or_404()
+
+    if request.method == "POST":
+        content = request.form.get("content", "").strip()
+
+        if not content:
+            flash("Progress update cannot be empty.", "error")
+            return redirect(
+                url_for(
+                    "auth.project_detail",
+                    project_id=project.id
+                )
+            )
+
+        update.content = content
+        db.session.commit()
+
+        flash("Progress update edited successfully!", "success")
+        return redirect(
+            url_for("auth.project_detail", project_id=project.id)
+        )
+
+    return render_template(
+        "edit_progress_update.html",
+        project=project,
+        update=update
+    )
+
 @auth.route("/collections/new", methods=["GET", "POST"])
 @login_required
 def create_collection():

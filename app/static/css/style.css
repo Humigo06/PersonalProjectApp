@@ -630,6 +630,58 @@ h1 {
     font-size: 0.8rem;
 }
 
+/* Inline progress update editor */
+.inline-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 8px 0 12px;
+}
+
+.inline-edit-form[hidden] {
+    display: none;
+}
+
+.inline-edit-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d5d9df;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    background-color: #ffffff;
+    color: #252a34;
+}
+
+.inline-edit-form textarea:focus {
+    outline: none;
+    border-color: #315ea8;
+    box-shadow: 0 0 0 2px rgba(49, 94, 168, 0.12);
+}
+
+.inline-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.inline-edit-actions button {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.inline-edit-actions .cancel-edit {
+    background-color: #e9ebef;
+    color: #454c59;
+}
+
+.inline-edit-actions .cancel-edit:hover {
+    background-color: #dfe2e8;
+}
+
 .progress-timeline {
     position: relative;
     margin-left: 8px;
