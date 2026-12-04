@@ -48,7 +48,115 @@
 
     <section class="detail-section">
         <h2>Project Links</h2>
-        <p class="muted-text">No links added yet.</p>
+
+        <div class="project-links">
+            {% if project.links %}
+                {% for link in sorted_links %}
+                    <details class="project-link">
+                        <summary>
+                            {{ link.label or "Unnamed Link" }}
+                        </summary>
+
+                        <div class="project-link-address">
+                            <div class="link-display">
+                                <a href="{{ link.url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+                                    {{ link.url }}
+                                </a>
+                            </div>
+
+                            <div class="project-link-actions">
+                                <button type="button" class="button-small edit-link">
+                                    Edit
+                                </button>
+
+                                <form method="POST"
+                                    action="{{ url_for(
+                                        'auth.delete_project_link',
+                                        project_id=project.id,
+                                        link_id=link.id
+                                    ) }}"
+                                    onsubmit="return confirm('Are you sure you want to delete this link?');">
+
+                                    <button type="submit" class="button-danger button-small">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+
+                            <form method="POST"
+                                action="{{ url_for(
+                                    'auth.edit_project_link',
+                                    project_id=project.id,
+                                    link_id=link.id
+                                ) }}"
+                                class="inline-link-edit"
+                                hidden>
+
+                                <label>
+                                    Link name
+                                    <input type="text" name="label" value="{{ link.label or '' }}">
+                                </label>
+
+                                <label>
+                                    URL
+                                    <input type="url" name="url" value="{{ link.url }}" required>
+                                </label>
+
+                                <div class="project-link-form-actions">
+                                    <button type="submit">Save Changes</button>
+                                    <button type="button" class="cancel-link-edit">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </details>
+                {% endfor %}
+            {% else %}
+                <p class="muted-text">No links added yet.</p>
+            {% endif %}
+        </div>
+
+        <button type="button" id="show-link-form">
+            + Add Link
+        </button>
+
+        <form method="POST"
+            action="{{ url_for('auth.add_project_link', project_id=project.id) }}"
+            class="project-link-form"
+            id="project-link-form"
+            hidden>
+
+            <div>
+                <label for="link-label">Link name</label>
+                <input
+                    type="text"
+                    id="link-label"
+                    name="label"
+                    placeholder="e.g. GitHub Repository"
+                >
+            </div>
+
+            <div>
+                <label for="link-url">URL</label>
+                <input
+                    type="url"
+                    id="link-url"
+                    name="url"
+                    placeholder="https://example.com"
+                    required
+                >
+            </div>
+
+            <div class="project-link-form-actions">
+                <button type="submit">Save Link</button>
+                <button type="button" id="cancel-link-form">
+                    Cancel
+                </button>
+            </div>
+        </form>
     </section>
 
     <section class="detail-section">
@@ -198,6 +306,54 @@
             editButton.hidden = false;
         });
     });
-</script>
+
+    // Toggle the add project link form
+    const showLinkButton = document.getElementById("show-link-form");
+    const cancelLinkButton = document.getElementById("cancel-link-form");
+    const linkForm = document.getElementById("project-link-form");
+
+    showLinkButton.addEventListener("click", function () {
+        linkForm.hidden = false;
+        showLinkButton.hidden = true;
+    });
+
+    cancelLinkButton.addEventListener("click", function () {
+        linkForm.reset();
+        linkForm.hidden = true;
+        showLinkButton.hidden = false;
+    });
+
+    // Inline project link editing
+    const editLinkButtons = document.querySelectorAll(".edit-link");
+
+    editLinkButtons.forEach(button => {
+        button.addEventListener("click", function () {
+            const link = this.closest(".project-link");
+            const display = link.querySelector(".link-display");
+            const actions = link.querySelector(".project-link-actions");
+            const form = link.querySelector(".inline-link-edit");
+
+            display.hidden = true;
+            actions.hidden = true;
+            form.hidden = false;
+        });
+    });
+
+    const cancelLinkButtons = document.querySelectorAll(".cancel-link-edit");
+
+    cancelLinkButtons.forEach(button => {
+        button.addEventListener("click", function () {
+            const link = this.closest(".project-link");
+            const display = link.querySelector(".link-display");
+            const actions = link.querySelector(".project-link-actions");
+            const form = link.querySelector(".inline-link-edit");
+
+            form.reset();
+            form.hidden = true;
+            display.hidden = false;
+            actions.hidden = false;
+        });
+    });
+    </script>
 
 {% endblock %}

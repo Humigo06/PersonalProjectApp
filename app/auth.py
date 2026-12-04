@@ -3,7 +3,7 @@ from flask_login import login_user, login_required, current_user, logout_user
 from sqlalchemy.exc import IntegrityError
 
 from . import db
-from .models import User, Collection, Project, ProgressUpdate
+from .models import User, Collection, Project, ProgressUpdate, ProjectLink
 
 
 auth = Blueprint("auth",__name__)
@@ -164,9 +164,15 @@ def project_detail(project_id):
         user_id=current_user.id
     ).first_or_404()
 
+    sorted_links = sorted(
+    project.links,
+    key=lambda link: (not bool(link.label), (link.label or "").lower())
+    )
+
     return render_template(
         "project_detail.html",
-        project=project
+        project=project,
+        sorted_links=sorted_links
     )
 
 @auth.route("/projects/<int:project_id>/edit", methods=["GET", "POST"])
@@ -362,6 +368,102 @@ def edit_progress_update(project_id, update_id):
         "edit_progress_update.html",
         project=project,
         update=update
+    )
+
+@auth.route("/projects/<int:project_id>/links", methods=["POST"])
+@login_required
+def add_project_link(project_id):
+    project = Project.query.filter_by(
+        id=project_id,
+        user_id=current_user.id
+    ).first_or_404()
+
+    label = request.form.get("label", "").strip()
+    url = request.form.get("url", "").strip()
+
+    if not url:
+        flash("A URL is required.", "error")
+        return redirect(
+            url_for("auth.project_detail", project_id=project.id)
+        )
+
+    if not url.startswith(("http://", "https://")):
+        url = "https://" + url
+
+    link = ProjectLink(
+        label=label or None,
+        url=url,
+        project_id=project.id
+    )
+
+    db.session.add(link)
+    db.session.commit()
+
+    flash("Project link added successfully!", "success")
+    return redirect(
+        url_for("auth.project_detail", project_id=project.id)
+    )
+
+@auth.route(
+    "/projects/<int:project_id>/links/<int:link_id>/edit",
+    methods=["POST"]
+)
+@login_required
+def edit_project_link(project_id, link_id):
+    project = Project.query.filter_by(
+        id=project_id,
+        user_id=current_user.id
+    ).first_or_404()
+
+    link = ProjectLink.query.filter_by(
+        id=link_id,
+        project_id=project.id
+    ).first_or_404()
+
+    label = request.form.get("label", "").strip()
+    url = request.form.get("url", "").strip()
+
+    if not url:
+        flash("A URL is required.", "error")
+        return redirect(
+            url_for("auth.project_detail", project_id=project.id)
+        )
+
+    if not url.startswith(("http://", "https://")):
+        url = "https://" + url
+
+    link.label = label or None
+    link.url = url
+
+    db.session.commit()
+
+    flash("Project link updated successfully!", "success")
+    return redirect(
+        url_for("auth.project_detail", project_id=project.id)
+    )
+
+@auth.route(
+    "/projects/<int:project_id>/links/<int:link_id>/delete",
+    methods=["POST"]
+)
+@login_required
+def delete_project_link(project_id, link_id):
+    project = Project.query.filter_by(
+        id=project_id,
+        user_id=current_user.id
+    ).first_or_404()
+
+    link = ProjectLink.query.filter_by(
+        id=link_id,
+        project_id=project.id
+    ).first_or_404()
+
+    db.session.delete(link)
+    db.session.commit()
+
+    flash("Project link deleted.", "success")
+    return redirect(
+        url_for("auth.project_detail", project_id=project.id)
     )
 
 @auth.route("/collections/new", methods=["GET", "POST"])

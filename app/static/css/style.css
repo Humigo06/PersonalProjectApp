@@ -763,6 +763,56 @@ h1 {
     color: #697386;
 }
 
+/* Project links */
+.project-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.project-link {
+    padding: 12px 16px;
+    border: 1px solid #e1e4e8;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.project-link summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.project-link-address {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e1e4e8;
+    overflow-wrap: anywhere;
+}
+
+.project-link-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.project-link-form[hidden] {
+    display: none;
+}
+
+.project-link-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.inline-link-edit[hidden],
+.link-display[hidden],
+.project-link-actions[hidden] {
+    display: none;
+}
+
 /* Small screens */
 @media (max-width: 650px) {
     .page-heading {
