@@ -4,6 +4,8 @@ from flask import Flask, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from flask_login import LoginManager, current_user
+from datetime import timezone
+from zoneinfo import ZoneInfo
 
 db = SQLAlchemy()
 migrate = Migrate()
@@ -46,5 +48,18 @@ def create_app(test_config=None):
     def load_user(user_id):
         return db.session.get(models.User, int(user_id))
 
+    @app.template_filter("localdatetime")
+    def localdatetime(value):
+        if value is None:
+            return ""
+
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=timezone.utc)
+
+        eastern = ZoneInfo("America/Indiana/Indianapolis")
+
+        return value.astimezone(eastern).strftime(
+            "%b %d, %Y at %I:%M %p"
+        )
 
     return app

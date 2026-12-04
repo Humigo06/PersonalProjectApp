@@ -3,7 +3,7 @@ from flask_login import login_user, login_required, current_user, logout_user
 from sqlalchemy.exc import IntegrityError
 
 from . import db
-from .models import User, Collection, Project
+from .models import User, Collection, Project, ProgressUpdate
 
 
 auth = Blueprint("auth",__name__)
@@ -137,7 +137,16 @@ def create_project():
         )
 
         db.session.add(project)
-        db. session.commit()
+        db.session.flush()
+
+        initial_update = ProgressUpdate(
+            content="Project created.",
+            is_system=True,
+            project_id=project.id
+        )
+
+        db.session.add(initial_update)
+        db.session.commit()
 
         flash("Project created successfully!", "success")
         return redirect(url_for("auth.library"))
@@ -202,10 +211,34 @@ def edit_project(project_id):
                 project_id=project.id
             ))
 
+        # Save the original values before making changes.
+        old_status = project.status
+        old_collection_id = project.collection_id
+        old_collection_name = project.collection.name
+
+        # Apply the project changes.
         project.name = name
         project.description = description or None
         project.collection_id = collection.id
         project.status = status
+
+        # Record a status change.
+        if old_status != status:
+            status_update = ProgressUpdate(
+                content=f"Status changed from {old_status.title()} to {status.title()}.",
+                is_system=True,
+                project_id=project.id
+            )
+            db.session.add(status_update)
+
+        # Record a collection change.
+        if old_collection_id != collection.id:
+            collection_update = ProgressUpdate(
+                content=f"Moved from {old_collection_name} to {collection.name}.",
+                is_system=True,
+                project_id=project.id
+            )
+            db.session.add(collection_update)
 
         db.session.commit()
 
@@ -234,6 +267,102 @@ def delete_project(project_id):
 
     flash("Project deleted successfully!", "success")
     return redirect(url_for("auth.library"))
+
+
+@auth.route("/projects/<int:project_id>/updates", methods=["POST"])
+@login_required
+def add_progress_update(project_id):
+    project = Project.query.filter_by(
+        id=project_id,
+        user_id=current_user.id
+    ).first_or_404()
+
+    content = request.form.get("content", "").strip()
+
+    if not content:
+        flash("Progress update cannot be empty.", "error")
+        return redirect(
+            url_for("auth.project_detail", project_id=project.id)
+        )
+
+    update = ProgressUpdate(
+        content=content,
+        is_system=False,
+        project_id=project.id
+    )
+
+    db.session.add(update)
+    db.session.commit()
+
+    flash("Progress update added!", "success")
+    return redirect(
+        url_for("auth.project_detail", project_id=project.id)
+    )
+
+@auth.route("/projects/<int:project_id>/updates/<int:update_id>/delete", methods=["POST"])
+@login_required
+def delete_progress_update(project_id, update_id):
+    project = Project.query.filter_by(
+        id=project_id,
+        user_id=current_user.id
+    ).first_or_404()
+
+    update = ProgressUpdate.query.filter_by(
+        id=update_id,
+        project_id=project.id,
+        is_system=False
+    ).first_or_404()
+
+    db.session.delete(update)
+    db.session.commit()
+
+    flash("Progress update deleted.", "success")
+    return redirect(
+        url_for("auth.project_detail", project_id=project.id)
+    )
+
+@auth.route(
+    "/projects/<int:project_id>/updates/<int:update_id>/edit",
+    methods=["GET", "POST"]
+)
+@login_required
+def edit_progress_update(project_id, update_id):
+    project = Project.query.filter_by(
+        id=project_id,
+        user_id=current_user.id
+    ).first_or_404()
+
+    update = ProgressUpdate.query.filter_by(
+        id=update_id,
+        project_id=project.id,
+        is_system=False
+    ).first_or_404()
+
+    if request.method == "POST":
+        content = request.form.get("content", "").strip()
+
+        if not content:
+            flash("Progress update cannot be empty.", "error")
+            return redirect(
+                url_for(
+                    "auth.project_detail",
+                    project_id=project.id
+                )
+            )
+
+        update.content = content
+        db.session.commit()
+
+        flash("Progress update edited successfully!", "success")
+        return redirect(
+            url_for("auth.project_detail", project_id=project.id)
+        )
+
+    return render_template(
+        "edit_progress_update.html",
+        project=project,
+        update=update
+    )
 
 @auth.route("/collections/new", methods=["GET", "POST"])
 @login_required

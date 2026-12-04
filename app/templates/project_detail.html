@@ -52,8 +52,152 @@
     </section>
 
     <section class="detail-section">
-        <h2>Progress History</h2>
-        <p class="muted-text">No progress updates yet.</p>
-    </section>
+    <h2>Progress History</h2>
+
+    <form method="POST"
+        action="{{ url_for('auth.add_progress_update', project_id=project.id) }}"
+        class="progress-form">
+
+        <label for="content">Add an update</label>
+
+        <textarea
+            id="content"
+            name="content"
+            rows="3"
+            placeholder="What have you worked on?"
+            required
+        ></textarea>
+
+        <button type="submit">Add Update</button>
+    </form>
+
+    <div class="timeline-controls">
+        <label>
+            <input type="checkbox" id="hide-system-updates">
+            Hide system events
+        </label>
+    </div>
+
+    <div class="progress-timeline">
+        {% if project.updates %}
+            {% for update in project.updates %}
+                <div class="timeline-entry {% if update.is_system %}system-update{% else %}manual-update{% endif %}"
+                    data-system="{{ 'true' if update.is_system else 'false' }}">
+
+                    <div class="timeline-entry-content">
+                        <p class="update-text">{{ update.content }}</p>
+
+                        {% if not update.is_system %}
+                            <form
+                                class="inline-edit-form"
+                                method="POST"
+                                action="{{ url_for(
+                                    'auth.edit_progress_update',
+                                    project_id=project.id,
+                                    update_id=update.id
+                                ) }}"
+                                hidden
+                            >
+                                <textarea name="content" rows="3" required>{{ update.content }}</textarea>
+
+                                <div class="inline-edit-actions">
+                                    <button type="submit">Save</button>
+                                    <button type="button" class="cancel-edit">Cancel</button>
+                                </div>
+                            </form>
+                        {% endif %}
+
+                        <span class="timeline-date">
+                            {{ update.created_at | localdatetime }}
+                        </span>
+                    </div>
+
+                    {% if update.is_system %}
+                        <span class="timeline-label">System</span>
+                    {% else %}
+                        <div class="timeline-entry-actions">
+                            <span class="timeline-label">Update</span>
+
+                            <button type="button" class="button-small edit-update">
+                                Edit
+                            </button>
+
+                            <form method="POST"
+                                action="{{ url_for(
+                                    'auth.delete_progress_update',
+                                    project_id=project.id,
+                                    update_id=update.id
+                                ) }}"
+                                onsubmit="return confirm('Are you sure you want to delete this update?');">
+
+                                <button type="submit" class="button-danger button-small">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="muted-text">No progress updates yet.</p>
+        {% endif %}
+    </div>
+</section>
 </div>
+
+<script>
+    const hideSystemCheckbox = document.getElementById(
+        "hide-system-updates"
+    );
+
+    const timelineEntries = document.querySelectorAll(
+        ".timeline-entry"
+    );
+
+    hideSystemCheckbox.addEventListener("change", function () {
+        timelineEntries.forEach(entry => {
+            const isSystem = entry.dataset.system === "true";
+
+            if (isSystem && this.checked) {
+                entry.style.display = "none";
+            } else {
+                entry.style.display = "";
+            }
+        });
+    });
+
+    // Inline progress update editing
+    const editButtons = document.querySelectorAll(".edit-update");
+
+    editButtons.forEach(button => {
+        button.addEventListener("click", function () {
+            const entry = this.closest(".timeline-entry");
+            const text = entry.querySelector(".update-text");
+            const form = entry.querySelector(".inline-edit-form");
+
+            text.hidden = true;
+            form.hidden = false;
+
+            form.querySelector("textarea").focus();
+            this.hidden = true;
+        });
+    });
+
+    const cancelButtons = document.querySelectorAll(".cancel-edit");
+
+    cancelButtons.forEach(button => {
+        button.addEventListener("click", function () {
+            const entry = this.closest(".timeline-entry");
+            const text = entry.querySelector(".update-text");
+            const form = entry.querySelector(".inline-edit-form");
+            const editButton = entry.querySelector(".edit-update");
+
+            form.querySelector("textarea").value = text.textContent;
+            form.hidden = true;
+            text.hidden = false;
+            editButton.hidden = false;
+        });
+    });
+</script>
+
 {% endblock %}
