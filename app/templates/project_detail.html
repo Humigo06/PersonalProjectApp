@@ -48,7 +48,53 @@
 
     <section class="detail-section">
         <h2>Project Links</h2>
-        <p class="muted-text">No links added yet.</p>
+
+        <form method="POST"
+            action="{{ url_for('auth.add_project_link', project_id=project.id) }}"
+            class="project-link-form">
+
+            <div>
+                <label for="link-label">Link name</label>
+                <input
+                    type="text"
+                    id="link-label"
+                    name="label"
+                    placeholder="e.g. GitHub Repository"
+                >
+            </div>
+
+            <div>
+                <label for="link-url">URL</label>
+                <input
+                    type="url"
+                    id="link-url"
+                    name="url"
+                    placeholder="https://example.com"
+                    required
+                >
+            </div>
+
+            <button type="submit">Add Link</button>
+        </form>
+
+        <div class="project-links">
+            {% if project.links %}
+                {% for link in project.links %}
+                    <div class="project-link">
+                        <div>
+                            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+                                {{ link.label or link.url }}
+                            </a>
+                            {% if link.label %}
+                                <p class="muted-text">{{ link.url }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="muted-text">No links added yet.</p>
+            {% endif %}
+        </div>
     </section>
 
     <section class="detail-section">
