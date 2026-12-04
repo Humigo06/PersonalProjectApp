@@ -80,6 +80,24 @@ def logout():
     flash("You have been logged out.", "success")
     return redirect(url_for("auth.login"))
 
+@auth.route("/account/delete", methods=["POST"])
+@login_required
+def delete_account():
+    user = current_user
+    password = request.form.get("password", "")
+
+    if not user.check_password(password):
+        flash("Incorrect password. Your account was not deleted.", "error")
+        return redirect(url_for("auth.library"))
+
+    logout_user()
+
+    db.session.delete(user)
+    db.session.commit()
+
+    flash("Your account has been permanently deleted.", "success")
+    return redirect(url_for("auth.login"))
+
 @auth.route("/library")
 @login_required
 def library():
