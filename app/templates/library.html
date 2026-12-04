@@ -17,19 +17,41 @@
 </div>
 
 <section class="library-tools">
-    <div class="search-box">
-        <input type="text" placeholder="Seach projects..." disabled>
-    </div>
+    <form method="GET" action="{{ url_for('auth.library') }}">
+        <div class="search-box">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search projects..."
+                value="{{ search_query }}"
+            >
+        </div>
 
-    <div class="filter-controls">
-        <select disabled>
-            <option>All Collections</option>
-        </select>
+        <div class="filter-controls">
+            <select name="collection">
+                <option value="">All Collections</option>
+                {% for collection in collections %}
+                    <option
+                        value="{{ collection.id }}"
+                        {% if selected_collection == collection.id %}selected{% endif %}
+                    >
+                        {{ collection.name }}
+                    </option>
+                {% endfor %}
+            </select>
 
-        <select disabled>
-            <option>All Statuses</option>
-        </select>
-    </div>
+            <select name="status">
+                <option value="">All Statuses</option>
+                <option value="idea" {% if selected_status == "idea" %}selected{% endif %}>Idea</option>
+                <option value="active" {% if selected_status == "active" %}selected{% endif %}>Active</option>
+                <option value="paused" {% if selected_status == "paused" %}selected{% endif %}>Paused</option>
+                <option value="completed" {% if selected_status == "completed" %}selected{% endif %}>Completed</option>
+            </select>
+
+            <button type="submit">Apply Filters</button>
+            <a href="{{ url_for('auth.library') }}">Reset</a>
+        </div>
+    </form>
 </section>
 
 <div class="section-heading">
