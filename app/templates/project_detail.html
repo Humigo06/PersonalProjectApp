@@ -80,7 +80,7 @@
                         <p>{{ update.content }}</p>
 
                         <span class="timeline-date">
-                            {{ update.created_at.strftime("%b %d, %Y at %I:%M %p") }}
+                            {{ update.created_at | localdatetime }}
                         </span>
                     </div>
 
