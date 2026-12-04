@@ -299,6 +299,28 @@ def add_progress_update(project_id):
         url_for("auth.project_detail", project_id=project.id)
     )
 
+@auth.route("/projects/<int:project_id>/updates/<int:update_id>/delete", methods=["POST"])
+@login_required
+def delete_progress_update(project_id, update_id):
+    project = Project.query.filter_by(
+        id=project_id,
+        user_id=current_user.id
+    ).first_or_404()
+
+    update = ProgressUpdate.query.filter_by(
+        id=update_id,
+        project_id=project.id,
+        is_system=False
+    ).first_or_404()
+
+    db.session.delete(update)
+    db.session.commit()
+
+    flash("Progress update deleted.", "success")
+    return redirect(
+        url_for("auth.project_detail", project_id=project.id)
+    )
+
 @auth.route("/collections/new", methods=["GET", "POST"])
 @login_required
 def create_collection():

@@ -618,6 +618,18 @@ h1 {
 }
 
 /* Progress timeline */
+.timeline-entry-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.button-small {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+}
+
 .progress-timeline {
     position: relative;
     margin-left: 8px;

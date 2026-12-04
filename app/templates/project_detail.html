@@ -95,9 +95,23 @@
                     {% if update.is_system %}
                         <span class="timeline-label">System</span>
                     {% else %}
-                        <span class="timeline-label">Update</span>
-                    {% endif %}
+                        <div class="timeline-entry-actions">
+                            <span class="timeline-label">Update</span>
 
+                            <form method="POST"
+                                action="{{ url_for(
+                                    'auth.delete_progress_update',
+                                    project_id=project.id,
+                                    update_id=update.id
+                                ) }}"
+                                onsubmit="return confirm('Are you sure you want to delete this update?');">
+
+                                <button type="submit" class="button-danger button-small">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    {% endif %}
                 </div>
             {% endfor %}
         {% else %}
