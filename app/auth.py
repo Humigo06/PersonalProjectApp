@@ -211,10 +211,34 @@ def edit_project(project_id):
                 project_id=project.id
             ))
 
+        # Save the original values before making changes.
+        old_status = project.status
+        old_collection_id = project.collection_id
+        old_collection_name = project.collection.name
+
+        # Apply the project changes.
         project.name = name
         project.description = description or None
         project.collection_id = collection.id
         project.status = status
+
+        # Record a status change.
+        if old_status != status:
+            status_update = ProgressUpdate(
+                content=f"Status changed from {old_status.title()} to {status.title()}.",
+                is_system=True,
+                project_id=project.id
+            )
+            db.session.add(status_update)
+
+        # Record a collection change.
+        if old_collection_id != collection.id:
+            collection_update = ProgressUpdate(
+                content=f"Moved from {old_collection_name} to {collection.name}.",
+                is_system=True,
+                project_id=project.id
+            )
+            db.session.add(collection_update)
 
         db.session.commit()
 
