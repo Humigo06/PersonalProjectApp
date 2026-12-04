@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Account Settings | Project Hub{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h1>Account Settings</h1>
+        <p class="page-description">
+            Manage your Project Hub account.
+        </p>
+    </div>
+</div>
+
+<section class="settings-section">
+    <h2>Account Information</h2>
+
+    <div class="account-info">
+        <p><strong>Username:</strong> {{ current_user.username }}</p>
+        <p><strong>Email:</strong> {{ current_user.email }}</p>
+    </div>
+</section>
+
+<section class="danger-zone">
+    <h2>Delete Account</h2>
+
+    <p>
+        Permanently delete your account and all associated collections,
+        projects, links, and progress updates. This action cannot be undone.
+    </p>
+
+    <button type="button" id="show-delete-form" class="button-danger">
+        Delete Account
+    </button>
+
+    <form
+        method="POST"
+        action="{{ url_for('auth.delete_account') }}"
+        id="delete-account-form"
+        hidden
+    >
+        <p>
+            To confirm, enter your current password.
+        </p>
+
+        <label for="delete-password">Current Password</label>
+        <input
+            type="password"
+            id="delete-password"
+            name="password"
+            required
+        >
+
+        <div class="delete-account-actions">
+            <button type="submit" class="button-danger">
+                Permanently Delete Account
+            </button>
+
+            <button type="button" id="cancel-delete">
+                Cancel
+            </button>
+        </div>
+    </form>
+</section>
+
+<script>
+    const showDeleteButton = document.getElementById("show-delete-form");
+    const cancelDeleteButton = document.getElementById("cancel-delete");
+    const deleteForm = document.getElementById("delete-account-form");
+
+    showDeleteButton.addEventListener("click", function () {
+        deleteForm.hidden = false;
+        showDeleteButton.hidden = true;
+    });
+
+    cancelDeleteButton.addEventListener("click", function () {
+        deleteForm.reset();
+        deleteForm.hidden = true;
+        showDeleteButton.hidden = false;
+    });
+</script>
+{% endblock %}

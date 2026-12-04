@@ -813,6 +813,83 @@ h1 {
     display: none;
 }
 
+/* Account Settings */
+
+.settings-section,
+.danger-zone {
+    background-color: #ffffff;
+    border: 1px solid #e1e4e8;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.settings-section h2,
+.danger-zone h2 {
+    margin-top: 0;
+}
+
+.account-info p {
+    margin: 12px 0;
+}
+
+.danger-zone {
+    border-color: #e5b8b8;
+}
+
+.danger-zone h2 {
+    color: #b42318;
+}
+
+.danger-zone p {
+    color: #697386;
+    line-height: 1.6;
+}
+
+.button-danger {
+    background-color: #b42318;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.button-danger:hover {
+    background-color: #8f1d14;
+}
+
+#delete-account-form {
+    margin-top: 20px;
+    max-width: 450px;
+}
+
+#delete-account-form[hidden] {
+    display: none;
+}
+
+#delete-account-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+#delete-account-form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 16px;
+    border: 1px solid #cbd0d8;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.delete-account-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
 /* Small screens */
 @media (max-width: 650px) {
     .page-heading {
