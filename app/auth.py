@@ -436,6 +436,30 @@ def edit_project_link(project_id, link_id):
         url_for("auth.project_detail", project_id=project.id)
     )
 
+@auth.route(
+    "/projects/<int:project_id>/links/<int:link_id>/delete",
+    methods=["POST"]
+)
+@login_required
+def delete_project_link(project_id, link_id):
+    project = Project.query.filter_by(
+        id=project_id,
+        user_id=current_user.id
+    ).first_or_404()
+
+    link = ProjectLink.query.filter_by(
+        id=link_id,
+        project_id=project.id
+    ).first_or_404()
+
+    db.session.delete(link)
+    db.session.commit()
+
+    flash("Project link deleted.", "success")
+    return redirect(
+        url_for("auth.project_detail", project_id=project.id)
+    )
+
 @auth.route("/collections/new", methods=["GET", "POST"])
 @login_required
 def create_collection():
