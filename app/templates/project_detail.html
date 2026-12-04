@@ -71,10 +71,18 @@
         <button type="submit">Add Update</button>
     </form>
 
+    <div class="timeline-controls">
+        <label>
+            <input type="checkbox" id="hide-system-updates">
+            Hide system events
+        </label>
+    </div>
+
     <div class="progress-timeline">
         {% if project.updates %}
             {% for update in project.updates %}
-                <div class="timeline-entry {% if update.is_system %}system-update{% else %}manual-update{% endif %}">
+                <div class="timeline-entry {% if update.is_system %}system-update{% else %}manual-update{% endif %}"
+                    data-system="{{ 'true' if update.is_system else 'false' }}">
 
                     <div class="timeline-entry-content">
                         <p>{{ update.content }}</p>
@@ -98,4 +106,27 @@
     </div>
 </section>
 </div>
+
+<script>
+    const hideSystemCheckbox = document.getElementById(
+        "hide-system-updates"
+    );
+
+    const timelineEntries = document.querySelectorAll(
+        ".timeline-entry"
+    );
+
+    hideSystemCheckbox.addEventListener("change", function () {
+        timelineEntries.forEach(entry => {
+            const isSystem = entry.dataset.system === "true";
+
+            if (isSystem && this.checked) {
+                entry.style.display = "none";
+            } else {
+                entry.style.display = "";
+            }
+        });
+    });
+</script>
+
 {% endblock %}
