@@ -807,6 +807,12 @@ h1 {
     gap: 8px;
 }
 
+.inline-link-edit[hidden],
+.link-display[hidden],
+.project-link-actions[hidden] {
+    display: none;
+}
+
 /* Small screens */
 @media (max-width: 650px) {
     .page-heading {
