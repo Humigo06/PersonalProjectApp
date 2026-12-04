@@ -3,7 +3,7 @@ from flask_login import login_user, login_required, current_user, logout_user
 from sqlalchemy.exc import IntegrityError
 
 from . import db
-from .models import User, Collection, Project, ProgressUpdate
+from .models import User, Collection, Project, ProgressUpdate, ProjectLink
 
 
 auth = Blueprint("auth",__name__)
@@ -362,6 +362,40 @@ def edit_progress_update(project_id, update_id):
         "edit_progress_update.html",
         project=project,
         update=update
+    )
+
+@auth.route("/projects/<int:project_id>/links", methods=["POST"])
+@login_required
+def add_project_link(project_id):
+    project = Project.query.filter_by(
+        id=project_id,
+        user_id=current_user.id
+    ).first_or_404()
+
+    label = request.form.get("label", "").strip()
+    url = request.form.get("url", "").strip()
+
+    if not url:
+        flash("A URL is required.", "error")
+        return redirect(
+            url_for("auth.project_detail", project_id=project.id)
+        )
+
+    if not url.startswith(("http://", "https://")):
+        url = "https://" + url
+
+    link = ProjectLink(
+        label=label or None,
+        url=url,
+        project_id=project.id
+    )
+
+    db.session.add(link)
+    db.session.commit()
+
+    flash("Project link added successfully!", "success")
+    return redirect(
+        url_for("auth.project_detail", project_id=project.id)
     )
 
 @auth.route("/collections/new", methods=["GET", "POST"])
