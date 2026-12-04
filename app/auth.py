@@ -98,6 +98,11 @@ def delete_account():
     flash("Your account has been permanently deleted.", "success")
     return redirect(url_for("auth.login"))
 
+@auth.route("/account")
+@login_required
+def account_settings():
+    return render_template("account_settings.html")
+
 @auth.route("/library")
 @login_required
 def library():
