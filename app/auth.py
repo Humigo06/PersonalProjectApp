@@ -52,7 +52,7 @@ def register():
 
         flash("Your account was created successfully!", "success")
 
-        return redirect(url_for("auth.library"))
+        return redirect(url_for("auth.nook"))
 
     return render_template("register.html")
 
@@ -70,7 +70,7 @@ def login():
 
         login_user(user)
 
-        return redirect(url_for("auth.library"))
+        return redirect(url_for("auth.nook"))
 
     return render_template("login.html")
 
@@ -89,7 +89,7 @@ def delete_account():
 
     if not user.check_password(password):
         flash("Incorrect password. Your account was not deleted.", "error")
-        return redirect(url_for("auth.library"))
+        return redirect(url_for("auth.nook"))
 
     logout_user()
 
@@ -104,9 +104,9 @@ def delete_account():
 def account_settings():
     return render_template("account_settings.html")
 
-@auth.route("/library")
+@auth.route("/nook")
 @login_required
-def library():
+def nook():
     search_query = request.args.get("search", "").strip()
     selected_collection = request.args.get("collection", type=int)
     selected_status = request.args.get("status", "")
@@ -151,7 +151,7 @@ def library():
     ).all()
 
     return render_template(
-        "library.html",
+        "nook.html",
         projects=projects,
         collections=collections,
         search_query=search_query,
@@ -211,7 +211,7 @@ def create_project():
         db.session.commit()
 
         flash("Project created successfully!", "success")
-        return redirect(url_for("auth.library"))
+        return redirect(url_for("auth.nook"))
 
     return render_template(
         "create_project.html",
@@ -334,7 +334,7 @@ def delete_project(project_id):
     db.session.commit()
 
     flash("Project deleted successfully!", "success")
-    return redirect(url_for("auth.library"))
+    return redirect(url_for("auth.nook"))
 
 
 @auth.route("/projects/<int:project_id>/updates", methods=["POST"])
@@ -559,7 +559,7 @@ def create_collection():
         db.session.commit()
 
         flash("Collection created successfully!", "success")
-        return redirect(url_for("auth.library"))
+        return redirect(url_for("auth.nook"))
 
     return render_template("create_collection.html")
 
@@ -573,7 +573,7 @@ def edit_collection(collection_id):
 
     if collection.is_default:
         flash("The default collection cannot be renamed.", "error")
-        return redirect(url_for("auth.library"))
+        return redirect(url_for("auth.nook"))
 
     if request.method == "POST":
         name = request.form.get("name", "").strip()
@@ -600,7 +600,7 @@ def edit_collection(collection_id):
         db.session.commit()
 
         flash("Collection renamed successfully!", "success")
-        return redirect(url_for("auth.library"))
+        return redirect(url_for("auth.nook"))
 
     return render_template("edit_collection.html", collection=collection)
 
@@ -614,17 +614,17 @@ def delete_collection(collection_id):
 
     if collection.is_default:
         flash("The default collection cannot be deleted.", "error")
-        return redirect(url_for("auth.library"))
+        return redirect(url_for("auth.nook"))
 
     if collection.projects:
         flash(
             "This collection conatins projects. Move or delete them before deleting the collection.",
             "error"
         )
-        return redirect(url_for("auth.library"))
+        return redirect(url_for("auth.nook"))
 
     db.session.delete(collection)
     db.session.commit()
 
     flash("Collection deleted successfully!", "success")
-    return redirect(url_for("auth.library"))
+    return redirect(url_for("auth.nook"))

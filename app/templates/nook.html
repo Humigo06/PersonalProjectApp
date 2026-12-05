@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}My Library | The Nook{% endblock %}
+{% block title %}My Nook | The Nook{% endblock %}
 
 {% block content %}
-<div class="library-page">
+<div class="nook-page">
 <div class="page-heading">
     <div>
-        <h1>My Library</h1>
+        <h1>My Nook</h1>
         <p class="page-description">
             Your projects, organized in one place.
         </p>
@@ -17,8 +17,8 @@
     </a>
 </div>
 
-<section class="library-tools">
-    <form method="GET" action="{{ url_for('auth.library') }}">
+<section class="nook-tools">
+    <form method="GET" action="{{ url_for('auth.nook') }}">
         <div class="search-box">
             <input
                 type="text"
@@ -50,7 +50,7 @@
             </select>
 
             <button type="submit">Apply Filters</button>
-            <a href="{{ url_for('auth.library') }}">Reset</a>
+            <a href="{{ url_for('auth.nook') }}">Reset</a>
         </div>
     </form>
 </section>
@@ -122,14 +122,14 @@
 {% endfor %}
 
 {% if filters_active and not projects %}
-    <div class="empty-library">
+    <div class="empty-nook">
         <h3>No matching projects</h3>
         <p>Try adjusting your search or filters.</p>
     </div>
 {% elif not filters_active and not projects %}
-    <div class="empty-library">
-        <h3>Your library is empty</h3>
-        <p>Create a project or collection to get started.</p>
+    <div class="empty-nook">
+        <h3>Your Nook is empty</h3>
+        <p>Create a project to get started.</p>
     </div>
 {% endif %}
 </div>
