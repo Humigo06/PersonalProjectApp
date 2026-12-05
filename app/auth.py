@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, abort
 from flask_login import login_user, login_required, current_user, logout_user
+from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 
 from . import db
@@ -136,10 +137,17 @@ def library():
     else:
         selected_status = ""
 
-    projects = projects_query.order_by(Project.name.asc()).all()
+    projects = projects_query.order_by(
+        func.lower(Project.name).asc(),
+        Project.name.asc()
+    ).all()
 
     collections = Collection.query.filter_by(
         user_id=current_user.id
+    ).order_by(
+        Collection.is_default.desc(),
+        func.lower(Collection.name).asc(),
+        Collection.name.asc()
     ).all()
 
     return render_template(

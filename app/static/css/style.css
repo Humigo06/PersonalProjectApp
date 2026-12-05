@@ -1,4 +1,15 @@
-/* General page styling */
+/* ================================================================
+   STYLE ORGANIZATION
+   ----------------------------------------------------------------
+   base.html           - site-wide layout, navigation, notifications
+   library.html        - library tools, collections, project cards
+   project_detail.html - details, links, and progress timeline
+   project/collection  - create and edit form styles
+   login/register.html - authentication forms
+   account_settings.html - account and delete-account controls
+   ================================================================ */
+
+/* Shared: all HTML files */
 * {
     box-sizing: border-box;
 }
@@ -6,15 +17,15 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #f5f6f8;
-    color: #252a34;
+    background-color: #F5F2EA;
+    color: #303631;
     line-height: 1.6;
 }
 
-/* Navigation */
+/* base.html: site navigation */
 .site-header {
-    background-color: #ffffff;
-    border-bottom: 1px solid #e1e4e8;
+    background-color: #294D43;
+    border-bottom: 1px solid #203D35;
 }
 
 .navbar {
@@ -24,13 +35,18 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background-color: transparent;
 }
 
 .brand {
     font-size: 1.25rem;
-    font-weight: bold;
-    color: #252a34;
+    color: #F5F2EA;
+    font-weight: 700;
     text-decoration: none;
+}
+
+.brand:hover {
+    color: #E4D8C5;
 }
 
 .nav-links {
@@ -39,22 +55,22 @@ body {
 }
 
 .nav-links a {
-    color: #555d6b;
-    text-decoration: none;
+    color: #E8E6DC;
+    transition: color 0.2s ease;
 }
 
 .nav-links a:hover {
-    color: #315ea8;
+    color: #FFFFFF;
 }
 
-/* Main content */
+/* base.html: main page container */
 .container {
     max-width: 1100px;
     margin: 32px auto;
     padding: 0 24px;
 }
 
-/* Notifications */
+/* base.html: flash notifications */
 .flash-message {
     padding: 12px 16px;
     margin-bottom: 20px;
@@ -77,7 +93,7 @@ body {
     color: #805b12;
 }
 
-/* Links and buttons */
+/* Shared: links and button styles */
 a {
     color: #315ea8;
 }
@@ -96,7 +112,7 @@ button:hover {
     background-color: #253a85;
 }
 
-/* Page headings */
+/* Shared: library.html and account_settings.html */
 .page-heading {
     display: flex;
     justify-content: space-between;
@@ -129,7 +145,36 @@ h1 {
     background-color: #254a85;
 }
 
-/* Search and filters */
+/* Shared: library.html and project_detail.html */
+.status {
+    flex-shrink: 0;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.status-idea {
+    background-color: #edf0f4;
+    color: #596273;
+}
+
+.status-active {
+    background-color: #e3edfc;
+    color: #28589c;
+}
+
+.status-paused {
+    background-color: #fff0d5;
+    color: #875c13;
+}
+
+.status-completed {
+    background-color: #e2f3e7;
+    color: #287342;
+}
+
+/* library.html: search and collection filters */
 .library-tools {
     display: flex;
     gap: 20px;
@@ -159,7 +204,7 @@ h1 {
     min-width: 160px;
 }
 
-/* Collection sections */
+/* library.html: collection sections */
 .section-heading {
     display: flex;
     justify-content: space-between;
@@ -218,7 +263,7 @@ h1 {
     background-color: #f6d5d5;
 }
 
-/* Project cards */
+/* library.html: project cards */
 .project-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -296,36 +341,7 @@ h1 {
     text-decoration: underline;
 }
 
-/* Status labels */
-.status {
-    flex-shrink: 0;
-    padding: 3px 9px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: bold;
-}
-
-.status-idea {
-    background-color: #edf0f4;
-    color: #596273;
-}
-
-.status-active {
-    background-color: #e3edfc;
-    color: #28589c;
-}
-
-.status-paused {
-    background-color: #fff0d5;
-    color: #875c13;
-}
-
-.status-completed {
-    background-color: #e2f3e7;
-    color: #287342;
-}
-
-/* Empty states */
+/* library.html: empty states */
 .empty-library {
     padding: 48px 20px;
     text-align: center;
@@ -338,7 +354,206 @@ h1 {
     color: #697386;
 }
 
-/* Project details page */
+/* library.html: warm neutral surfaces with forest-green accents */
+.library-page .page-heading h1,
+.library-page .section-heading h2 {
+    color: #294D43;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+}
+
+.library-page .page-description,
+.library-page .project-card p,
+.library-page .empty-library p {
+    color: #777E78;
+}
+
+.library-page .button-link {
+    border-radius: 6px;
+    background-color: #294D43;
+    color: #FFFFFF;
+}
+
+.library-page .button-link:hover {
+    background-color: #203D35;
+}
+
+.library-page .library-tools {
+    display: block;
+    padding: 18px;
+    background-color: #FAF9F5;
+    border: 1px solid #E7E2D8;
+    border-radius: 8px;
+}
+
+.library-page .library-tools form {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.library-page .search-box input,
+.library-page .filter-controls select {
+    border-color: #D9D2C5;
+    background-color: #FAF9F5;
+    color: #303631;
+}
+
+.library-page .search-box input:focus,
+.library-page .filter-controls select:focus {
+    outline: none;
+    border-color: #294D43;
+    box-shadow: 0 0 0 2px rgba(41, 77, 67, 0.12);
+}
+
+.library-page .filter-controls {
+    align-items: center;
+    gap: 8px;
+}
+
+.library-page .filter-controls button {
+    padding: 10px 14px;
+    border: 1px solid #DDD8CC;
+    border-radius: 6px;
+    background-color: #EAE7DE;
+    color: #454C46;
+    font-weight: 600;
+}
+
+.library-page .filter-controls button:hover {
+    background-color: #DEDACF;
+}
+
+.library-page .filter-controls a {
+    color: #405C4D;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.library-page .filter-controls a {
+    padding: 8px 10px;
+}
+
+.library-page .filter-controls a:hover {
+    color: #203D35;
+    text-decoration: underline;
+}
+
+.library-page .section-heading h2 {
+    font-size: 1.4rem;
+}
+
+.library-page .section-heading > a {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid #294D43;
+    border-radius: 6px;
+    background-color: #294D43;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.library-page .section-heading > a:hover {
+    background-color: #203D35;
+    border-color: #203D35;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.library-page .collection-section {
+    background-color: #FAF9F5;
+    border-color: #E7E2D8;
+    box-shadow: 0 2px 8px rgba(41, 77, 67, 0.04);
+}
+
+.library-page .collection-heading h3 {
+    color: #294D43;
+}
+
+.library-page .collection-actions a {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid #DDD8CC;
+    border-radius: 6px;
+    background-color: #EAE7DE;
+    color: #454C46;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.library-page .collection-actions a:hover {
+    background-color: #DEDACF;
+    border-color: #DDD8CC;
+    color: #454C46;
+    text-decoration: none;
+}
+
+.library-page .button-danger-small {
+    border: 1px solid #B86F59;
+    border-radius: 6px;
+    background-color: #B86F59;
+    color: #FFFFFF;
+    line-height: 1;
+}
+
+.library-page .button-danger-small:hover {
+    background-color: #9F5C49;
+    border-color: #9F5C49;
+}
+
+.library-page .project-card {
+    border-color: #E7E2D8;
+    background-color: #FFFEFA;
+}
+
+.library-page .project-card:hover {
+    border-color: #A7B8A9;
+    box-shadow: 0 3px 10px rgba(41, 77, 67, 0.08);
+}
+
+.library-page .project-card h4 a:hover,
+.library-page .description-toggle {
+    color: #294D43;
+}
+
+.library-page .description-toggle:hover {
+    color: #203D35;
+}
+
+.library-page .status-idea {
+    background-color: #EBE9E1;
+    color: #77766D;
+}
+
+.library-page .status-active {
+    background-color: #E8EDE7;
+    color: #405C4D;
+}
+
+.library-page .status-paused {
+    background-color: #F1E5CF;
+    color: #855F32;
+}
+
+.library-page .status-completed {
+    background-color: #DCE8DF;
+    color: #294D43;
+}
+
+.library-page .empty-library {
+    border-color: #D9D2C5;
+    background-color: #FAF9F5;
+}
+
+.library-page .empty-library h3 {
+    color: #294D43;
+}
+
+/* project_detail.html: project overview */
 .project-detail {
     max-width: 850px;
     margin: 0 auto;
@@ -347,20 +562,31 @@ h1 {
 .back-link {
     display: inline-block;
     margin-bottom: 24px;
-    color: #697386;
+    color: #777E78;
     text-decoration: none;
 }
 
 .back-link:hover {
-    color: #315ea8;
+    color: #294D43;
 }
 
 .detail-heading {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 24px;
-    margin-bottom: 28px;
+    gap: 32px;
+    margin-bottom: 32px;
+}
+
+.detail-heading h1 {
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: #294D43;
 }
 
 .detail-heading h1 {
@@ -379,12 +605,26 @@ h1 {
 .detail-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     flex-shrink: 0;
+    margin-top: 38px;
 }
 
 .detail-actions form {
     margin: 0;
+}
+
+.detail-actions .button-secondary {
+    min-height: 32px;
+    padding: 6px 12px;
+    background-color: #EAE7DE;
+    color: #454C46;
+    border-color: #DDD8CC;
+}
+
+.detail-actions .button-secondary:hover {
+    background-color: #DEDACF;
+    border-color: #DDD8CC;
 }
 
 .button-danger {
@@ -399,23 +639,378 @@ h1 {
 .detail-section {
     margin-bottom: 20px;
     padding: 24px;
-    background-color: white;
+    background-color: #faf9f5;
+    border-color: #E7E2D8;
+    box-shadow: 0 2px 8px rgba(41, 77, 67, 0.04);
     border: 1px solid #e1e4e8;
     border-radius: 8px;
 }
 
 .detail-section h2 {
     margin: 0 0 16px;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
+    font-weight: 650;
+    color: #294D43;
 }
 
 .detail-description {
+    color: #555F57;
     margin: 0;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 
-/* Project forms */
+/* project_detail.html: primary button */
+.project-detail button:not(.button-danger),
+.project-detail .button-link {
+    background-color: #294D43;
+    color: #FFFFFF;
+    border: 1px solid #294D43;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.project-detail button:not(.button-danger):hover,
+.project-detail .button-link:hover {
+    background-color: #203D35;
+    border-color: #203D35;
+}
+
+/* project_detail.html: secondary and cancel buttons */
+.project-detail button.cancel-edit,
+.project-detail button.cancel-link-edit,
+.project-detail #cancel-link-form {
+    background-color: #EAE7DE;
+    color: #454C46;
+    border-color: #DDD8CC;
+}
+
+.project-detail button.cancel-edit:hover,
+.project-detail button.cancel-link-edit:hover,
+.project-detail #cancel-link-form:hover {
+    background-color: #DEDACF;
+}
+
+/* project_detail.html: destructive buttons */
+.project-detail .button-danger {
+    background-color: #B86F59;
+    color: #FFFFFF;
+    border: 1px solid #B86F59;
+}
+
+.project-detail .button-danger:hover {
+    background-color: #9F5C49;
+    border-color: #9F5C49;
+}
+
+/* project_detail.html: project links */
+.project-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.project-link {
+    padding: 12px 16px;
+    border: 1px solid #E7E2D8;
+    border-radius: 8px;
+    background-color: #FAF9F5;
+}
+
+.project-link summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.project-link summary:hover {
+    color: #294D43;
+}
+.project-link-address {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #E7E2D8;
+    overflow-wrap: anywhere;
+}
+
+.link-display {
+    min-width: 0;
+}
+
+.project-link-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.project-link-actions form {
+    margin: 0;
+}
+
+.inline-link-edit {
+    grid-column: 1 / -1;
+}
+
+.project-link-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.project-link-form[hidden] {
+    display: none;
+}
+
+.project-link-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.inline-link-edit[hidden],
+.link-display[hidden],
+.project-link-actions[hidden] {
+    display: none;
+}
+
+/* project_detail.html: progress update form */
+.progress-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0 32px;
+}
+
+.progress-form label {
+    font-weight: bold;
+}
+
+.progress-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #D9D2C5;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    background-color: #FAF9F5;
+    color: #303631;
+}
+
+.progress-form textarea:focus {
+    outline: none;
+    border-color: #294D43;
+    box-shadow: 0 0 0 2px rgba(41, 77, 67, 0.12);
+}
+
+.progress-form button {
+    align-self: flex-end;
+}
+
+.timeline-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin: 16px 0;
+}
+
+.timeline-controls label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #687168;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.timeline-controls input {
+    accent-color: #294D43;
+    cursor: pointer;
+}
+
+/* project_detail.html: inline progress editor */
+.inline-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 8px 0 12px;
+}
+
+.inline-edit-form[hidden] {
+    display: none;
+}
+
+.inline-edit-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #D9D2C5;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    border-color: #DCDDD4;
+    background-color: #FAF9F5;
+    color: #303631;
+}
+
+.inline-edit-form textarea:focus {
+    outline: none;
+    border-color: #294D43;
+    box-shadow: 0 0 0 2px rgba(41, 77, 67, 0.12);
+}
+
+.inline-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.inline-edit-actions button,
+.project-link-form-actions button {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.inline-edit-actions .cancel-edit {
+    background-color: #e9ebef;
+    color: #454c59;
+}
+
+.inline-edit-actions .cancel-edit:hover {
+    background-color: #dfe2e8;
+}
+
+.progress-timeline {
+    position: relative;
+    margin-left: 8px;
+    padding-left: 28px;
+}
+
+.progress-timeline::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background-color: #D9D2C5;
+}
+
+.timeline-entry {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    border: 1px solid #e1e4e8;
+    border-radius: 8px;
+    border-color: #E7E2D8;
+    background-color: #FAF9F5;
+}
+
+.timeline-entry::before {
+    content: "";
+    position: absolute;
+    left: -35px;
+    top: 22px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #294D43;
+    border: 3px solid #f5f6f8;
+    border-color: #F5F2EA;
+}
+
+.timeline-entry-content {
+    min-width: 0;
+}
+
+.timeline-entry-content p {
+    margin: 0 0 8px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.timeline-date {
+    font-size: 0.8rem;
+    color: #7A8079;
+}
+
+.timeline-label {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background-color: #E8EDE7;
+    color: #405C4D;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+    
+/* project_detail.html: progress timeline */
+.timeline-entry-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.timeline-entry-actions form {
+    margin: 0;
+}
+
+.button-small {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 30px;
+    padding: 5px 9px;
+    font-size: 0.8rem;
+    line-height: 1;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.project-detail .project-link-actions .edit-link,
+.project-detail .timeline-entry-actions .edit-update {
+    background-color: #EAE7DE;
+    color: #454C46;
+    border: 1px solid #DDD8CC;
+}
+
+.project-detail .project-link-actions .edit-link:hover,
+.project-detail .timeline-entry-actions .edit-update:hover {
+    background-color: #DEDACF;
+    border-color: #DDD8CC;
+}
+
+/* project_detail.html: system-generated timeline events */
+.system-update {
+    background-color: #f7f5ee;
+}
+
+.system-update::before {
+    background-color: #A69F90;
+}
+
+.system-update .timeline-label {
+    background-color: #EBE9E1;
+    color: #77766D;
+}
+
+/* create_project.html, edit_project.html, create_collection.html, edit_collection.html */
 .form-page {
     max-width: 700px;
     margin: 0 auto;
@@ -434,6 +1029,56 @@ h1 {
     background-color: white;
     border: 1px solid #e1e4e8;
     border-radius: 8px;
+}
+
+/* Warm-neutral form pages with forest-green accents */
+.warm-form-page .form-heading h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #294D43;
+}
+
+.warm-form-page .page-description {
+    color: #777E78;
+}
+
+.warm-form-page .project-form {
+    background-color: #FAF9F5;
+    border-color: #E7E2D8;
+    box-shadow: 0 2px 8px rgba(41, 77, 67, 0.06);
+}
+
+.warm-form-page .form-group label {
+    color: #405C4D;
+}
+
+.warm-form-page .form-group input,
+.warm-form-page .form-group textarea,
+.warm-form-page .form-group select {
+    border-color: #D9D2C5;
+    background-color: #FAF9F5;
+    color: #303631;
+}
+
+.warm-form-page .form-group input:focus,
+.warm-form-page .form-group textarea:focus,
+.warm-form-page .form-group select:focus {
+    border-color: #294D43;
+    box-shadow: 0 0 0 2px rgba(41, 77, 67, 0.12);
+}
+
+.warm-form-page .field-hint {
+    color: #777E78;
+}
+
+.warm-form-page .form-actions button[type="submit"] {
+    background-color: #294D43;
+    color: #FFFFFF;
+}
+
+.warm-form-page .form-actions button[type="submit"]:hover {
+    background-color: #203D35;
 }
 
 .form-group {
@@ -495,19 +1140,21 @@ h1 {
 
 .button-secondary {
     display: inline-block;
-    padding: 10px 16px;
-    border: 1px solid #d5d9e0;
-    border-radius: 5px;
-    color: #555d6b;
+    padding: 8px 14px;
+    background-color: #EAE7DE;
+    color: #454C46;
+    border: 1px solid #DDD8CC;
+    border-radius: 6px;
     text-decoration: none;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
 .button-secondary:hover {
-    background-color: #f4f6f8;
+    background-color: #DEDACF;
 }
 
-/* Authentication pages */
+/* login.html and register.html */
 .auth-page {
     display: flex;
     justify-content: center;
@@ -518,9 +1165,10 @@ h1 {
     width: 100%;
     max-width: 420px;
     padding: 32px;
-    background-color: white;
-    border: 1px solid #e1e4e8;
+    background-color: #FAF9F5;
+    border: 1px solid #E7E2D8;
     border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(41, 77, 67, 0.06);
 }
 
 .auth-heading {
@@ -530,6 +1178,14 @@ h1 {
 
 .auth-heading h1 {
     margin-bottom: 6px;
+    color: #294D43;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+.auth-heading .page-description {
+    color: #777E78;
 }
 
 .auth-form {
@@ -541,279 +1197,53 @@ h1 {
     margin-bottom: 20px;
 }
 
+.auth-form .form-group label {
+    color: #405C4D;
+}
+
+.auth-form .form-group input {
+    border-color: #D9D2C5;
+    background-color: #FAF9F5;
+    color: #303631;
+}
+
+.auth-form .form-group input:focus {
+    outline: none;
+    border-color: #294D43;
+    box-shadow: 0 0 0 2px rgba(41, 77, 67, 0.12);
+}
+
 .auth-submit {
     width: 100%;
     margin-top: 4px;
+    background-color: #294D43;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.auth-submit:hover {
+    background-color: #203D35;
 }
 
 .auth-switch {
     margin: 24px 0 0;
     text-align: center;
-    color: #697386;
+    color: #777E78;
     font-size: 0.9rem;
 }
 
 .auth-switch a {
+    color: #405C4D;
     font-weight: bold;
     text-decoration: none;
 }
 
 .auth-switch a:hover {
+    color: #203D35;
     text-decoration: underline;
 }
 
-/* Progress update form */
-.progress-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin: 20px 0 32px;
-}
-
-.progress-form label {
-    font-weight: bold;
-}
-
-.progress-form textarea {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #d5d9df;
-    border-radius: 8px;
-    resize: vertical;
-    font-family: Arial, sans-serif;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    background-color: #ffffff;
-    color: #252a34;
-}
-
-.progress-form textarea:focus {
-    outline: none;
-    border-color: #315ea8;
-    box-shadow: 0 0 0 2px rgba(49, 94, 168, 0.12);
-}
-
-.progress-form button {
-    align-self: flex-end;
-}
-
-.timeline-controls {
-    display: flex;
-    justify-content: flex-end;
-    margin: 16px 0;
-}
-
-.timeline-controls label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #697386;
-    font-size: 0.9rem;
-    cursor: pointer;
-}
-
-.timeline-controls input {
-    accent-color: #315ea8;
-    cursor: pointer;
-}
-
-/* Progress timeline */
-.timeline-entry-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-}
-
-.button-small {
-    padding: 5px 10px;
-    font-size: 0.8rem;
-}
-
-/* Inline progress update editor */
-.inline-edit-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 8px 0 12px;
-}
-
-.inline-edit-form[hidden] {
-    display: none;
-}
-
-.inline-edit-form textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 12px;
-    border: 1px solid #d5d9df;
-    border-radius: 8px;
-    resize: vertical;
-    font-family: Arial, sans-serif;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    background-color: #ffffff;
-    color: #252a34;
-}
-
-.inline-edit-form textarea:focus {
-    outline: none;
-    border-color: #315ea8;
-    box-shadow: 0 0 0 2px rgba(49, 94, 168, 0.12);
-}
-
-.inline-edit-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-}
-
-.inline-edit-actions button {
-    padding: 6px 12px;
-    font-size: 0.85rem;
-}
-
-.inline-edit-actions .cancel-edit {
-    background-color: #e9ebef;
-    color: #454c59;
-}
-
-.inline-edit-actions .cancel-edit:hover {
-    background-color: #dfe2e8;
-}
-
-.progress-timeline {
-    position: relative;
-    margin-left: 8px;
-    padding-left: 28px;
-}
-
-.progress-timeline::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 10px;
-    bottom: 10px;
-    width: 2px;
-    background-color: #e1e4e8;
-}
-
-.timeline-entry {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 16px 18px;
-    margin-bottom: 16px;
-    border: 1px solid #e1e4e8;
-    border-radius: 8px;
-    background-color: #ffffff;
-}
-
-.timeline-entry::before {
-    content: "";
-    position: absolute;
-    left: -35px;
-    top: 22px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background-color: #315ea8;
-    border: 3px solid #f5f6f8;
-}
-
-.timeline-entry-content {
-    min-width: 0;
-}
-
-.timeline-entry-content p {
-    margin: 0 0 8px;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-.timeline-date {
-    font-size: 0.8rem;
-    color: #697386;
-}
-
-.timeline-label {
-    flex-shrink: 0;
-    padding: 4px 10px;
-    border-radius: 20px;
-    background-color: #edf1f7;
-    color: #555d6b;
-    font-size: 0.75rem;
-    font-weight: bold;
-}
-
-/* System-generated events */
-.system-update {
-    background-color: #f8f9fb;
-}
-
-.system-update::before {
-    background-color: #929baa;
-}
-
-.system-update .timeline-label {
-    background-color: #e9ebef;
-    color: #697386;
-}
-
-/* Project links */
-.project-links {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 16px 0;
-}
-
-.project-link {
-    padding: 12px 16px;
-    border: 1px solid #e1e4e8;
-    border-radius: 8px;
-    background-color: #ffffff;
-}
-
-.project-link summary {
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.project-link-address {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid #e1e4e8;
-    overflow-wrap: anywhere;
-}
-
-.project-link-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 16px;
-}
-
-.project-link-form[hidden] {
-    display: none;
-}
-
-.project-link-form-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-}
-
-.inline-link-edit[hidden],
-.link-display[hidden],
-.project-link-actions[hidden] {
-    display: none;
-}
-
-/* Account Settings */
+/* account_settings.html */
 
 .settings-section,
 .danger-zone {
@@ -890,11 +1320,102 @@ h1 {
     flex-wrap: wrap;
 }
 
-/* Small screens */
+/* account_settings.html: warm neutral surfaces with forest-green accents */
+.account-settings-page .page-heading h1 {
+    color: #294D43;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+.account-settings-page .page-description {
+    color: #777E78;
+}
+
+.account-settings-page .settings-section,
+.account-settings-page .danger-zone {
+    padding: 24px;
+    border: 1px solid #E7E2D8;
+    border-radius: 8px;
+    background-color: #FAF9F5;
+    box-shadow: 0 2px 8px rgba(41, 77, 67, 0.05);
+}
+
+.account-settings-page .settings-section h2,
+.account-settings-page .danger-zone h2 {
+    color: #294D43;
+}
+
+.account-settings-page .account-info p {
+    color: #555F57;
+}
+
+.account-settings-page .account-info strong {
+    color: #405C4D;
+}
+
+.account-settings-page .danger-zone {
+    border-color: #DDB8AA;
+}
+
+.account-settings-page .danger-zone h2 {
+    color: #9F5C49;
+}
+
+.account-settings-page .danger-zone p {
+    color: #777E78;
+}
+
+.account-settings-page .button-danger {
+    background-color: #B86F59;
+    color: #FFFFFF;
+}
+
+.account-settings-page .button-danger:hover {
+    background-color: #9F5C49;
+}
+
+.account-settings-page #delete-account-form label {
+    color: #405C4D;
+}
+
+.account-settings-page #delete-account-form input {
+    border-color: #D9D2C5;
+    background-color: #FAF9F5;
+    color: #303631;
+}
+
+.account-settings-page #delete-account-form input:focus {
+    outline: none;
+    border-color: #294D43;
+    box-shadow: 0 0 0 2px rgba(41, 77, 67, 0.12);
+}
+
+.account-settings-page #cancel-delete {
+    border: 1px solid #DDD8CC;
+    border-radius: 6px;
+    background-color: #EAE7DE;
+    color: #454C46;
+    font-weight: 600;
+}
+
+.account-settings-page #cancel-delete:hover {
+    background-color: #DEDACF;
+}
+
+/* Responsive: max-width 650px */
 @media (max-width: 650px) {
     .page-heading {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .library-page .library-tools form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .library-page .filter-controls {
+        align-items: stretch;
     }
 
     .library-tools {
@@ -931,6 +1452,21 @@ h1 {
 
     .detail-actions {
         flex-wrap: wrap;
+    }
+
+    .project-link-address {
+        grid-template-columns: 1fr;
+    }
+
+    .project-link-actions,
+    .timeline-entry-actions {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+
+    .timeline-entry {
+        flex-direction: column;
     }
 
     .project-form {

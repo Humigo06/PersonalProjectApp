@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ project.name }} | Project Hub {% endblock %}
+{% block title %}{{ project.name }} | The Nook {% endblock %}
 
 {% block content %}
 <div class="project-detail">
@@ -22,13 +22,14 @@
         </div>
 
         <div class="detail-actions">
-            <a href="{{ url_for('auth.edit_project', project_id=project.id) }}">
+            <a class="button-secondary"
+            href="{{ url_for('auth.edit_project', project_id=project.id) }}">
                 Edit Project
             </a>
 
             <form method="POST"
                 action="{{ url_for('auth.delete_project', project_id=project.id) }}"
-                onsubmit="return confirm ('Are you sure you want to delete this project? This action cannot be undone.');">
+                onsubmit="return confirm('Are you sure you want to delete this project? This action cannot be undone.');">
                 <button class="button-danger" type="submit">
                     Delete Project
                 </button>
@@ -105,7 +106,7 @@
                                 </label>
 
                                 <div class="project-link-form-actions">
-                                    <button type="submit">Save Changes</button>
+                                    <button type="submit">Save</button>
                                     <button type="button" class="cancel-link-edit">
                                         Cancel
                                     </button>
@@ -151,7 +152,7 @@
             </div>
 
             <div class="project-link-form-actions">
-                <button type="submit">Save Link</button>
+                <button type="submit">Save</button>
                 <button type="button" id="cancel-link-form">
                     Cancel
                 </button>
@@ -176,7 +177,7 @@
             required
         ></textarea>
 
-        <button type="submit">Add Update</button>
+        <button type="submit">+ Add Update</button>
     </form>
 
     <div class="timeline-controls">
