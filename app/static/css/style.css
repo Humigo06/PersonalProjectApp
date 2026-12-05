@@ -677,16 +677,16 @@ h1 {
 }
 
 /* project_detail.html: secondary and cancel buttons */
-.project-detail .cancel-edit,
-.project-detail .cancel-link-edit,
+.project-detail button.cancel-edit,
+.project-detail button.cancel-link-edit,
 .project-detail #cancel-link-form {
     background-color: #EAE7DE;
     color: #454C46;
     border-color: #DDD8CC;
 }
 
-.project-detail .cancel-edit:hover,
-.project-detail .cancel-link-edit:hover,
+.project-detail button.cancel-edit:hover,
+.project-detail button.cancel-link-edit:hover,
 .project-detail #cancel-link-form:hover {
     background-color: #DEDACF;
 }
