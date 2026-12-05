@@ -22,6 +22,59 @@
     </div>
 </section>
 
+<section class="settings-section">
+    <h2>Change Password</h2>
+
+    <p>
+        Update your password to keep your account secure.
+    </p>
+
+    <button type="button" id="show-password-form">
+        Change Password
+    </button>
+
+    <form
+        method="POST"
+        action="{{ url_for('auth.change_password') }}"
+        id="change-password-form"
+        hidden
+    >
+        <label for="current-password">Current Password</label>
+        <input
+            type="password"
+            id="current-password"
+            name="current_password"
+            required
+            autocomplete="current-password"
+        >
+
+        <label for="new-password">New Password</label>
+        <input
+            type="password"
+            id="new-password"
+            name="new_password"
+            required
+            autocomplete="new-password"
+        >
+
+        <label for="confirm-password">Confirm New Password</label>
+        <input
+            type="password"
+            id="confirm-password"
+            name="confirm_password"
+            required
+            autocomplete="new-password"
+        >
+
+        <div class="change-password-actions">
+            <button type="submit">Save New Password</button>
+            <button type="button" id="cancel-password-change">
+                Cancel
+            </button>
+        </div>
+    </form>
+</section>
+
 <section class="danger-zone">
     <h2>Delete Account</h2>
 
