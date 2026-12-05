@@ -1286,6 +1286,89 @@ h1 {
     flex-wrap: wrap;
 }
 
+/* account_settings.html: warm neutral surfaces with forest-green accents */
+.account-settings-page .page-heading h1 {
+    color: #294D43;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+.account-settings-page .page-description {
+    color: #777E78;
+}
+
+.account-settings-page .settings-section,
+.account-settings-page .danger-zone {
+    padding: 24px;
+    border: 1px solid #E7E2D8;
+    border-radius: 8px;
+    background-color: #FAF9F5;
+    box-shadow: 0 2px 8px rgba(41, 77, 67, 0.05);
+}
+
+.account-settings-page .settings-section h2,
+.account-settings-page .danger-zone h2 {
+    color: #294D43;
+}
+
+.account-settings-page .account-info p {
+    color: #555F57;
+}
+
+.account-settings-page .account-info strong {
+    color: #405C4D;
+}
+
+.account-settings-page .danger-zone {
+    border-color: #DDB8AA;
+}
+
+.account-settings-page .danger-zone h2 {
+    color: #9F5C49;
+}
+
+.account-settings-page .danger-zone p {
+    color: #777E78;
+}
+
+.account-settings-page .button-danger {
+    background-color: #B86F59;
+    color: #FFFFFF;
+}
+
+.account-settings-page .button-danger:hover {
+    background-color: #9F5C49;
+}
+
+.account-settings-page #delete-account-form label {
+    color: #405C4D;
+}
+
+.account-settings-page #delete-account-form input {
+    border-color: #D9D2C5;
+    background-color: #FAF9F5;
+    color: #303631;
+}
+
+.account-settings-page #delete-account-form input:focus {
+    outline: none;
+    border-color: #294D43;
+    box-shadow: 0 0 0 2px rgba(41, 77, 67, 0.12);
+}
+
+.account-settings-page #cancel-delete {
+    border: 1px solid #DDD8CC;
+    border-radius: 6px;
+    background-color: #EAE7DE;
+    color: #454C46;
+    font-weight: 600;
+}
+
+.account-settings-page #cancel-delete:hover {
+    background-color: #DEDACF;
+}
+
 /* Responsive: max-width 650px */
 @media (max-width: 650px) {
     .page-heading {
