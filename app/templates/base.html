@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Project Hub{% endblock %}</title>
+    <title>{% block title %}The Nook{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <header class="site-header">
         <nav class="navbar">
             <a class="brand" href="{{ url_for('auth.library') if current_user.is_authenticated else url_for('auth.login') }}">
-                Project Hub
+                The Nook
             </a>
 
             {% if current_user.is_authenticated %}
                 <div class="nav-links">
                     <a href="{{ url_for('auth.library') }}">My Library</a>
-                    <a href="{{ url_for('auth.create_project') }}">New Projects</a>
+                    <a href="{{ url_for('auth.create_project') }}">New Project</a>
                     <a href="{{ url_for('auth.account_settings') }}">Account Settings</a>
                     <a href="{{ url_for('auth.logout') }}">Log Out</a>
                 </div>
