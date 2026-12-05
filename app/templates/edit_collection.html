@@ -3,7 +3,7 @@
 {% block title %}Rename Collection | Project Hub{% endblock %}
 
 {% block content %}
-<div class="form-page">
+<div class="form-page edit-form-page">
     <a class="back-link" href="{{ url_for('auth.library') }}">
         &larr; Back to Library
     </a>
@@ -30,10 +30,10 @@
         </div>
 
         <div class="form-actions">
+            <button type="submit">Save</button>
             <a class="button-secondary" href="{{ url_for('auth.library') }}">
                 Cancel
             </a>
-            <button type="submit">Save Changes</button>
         </div>
     </form>
 </div>

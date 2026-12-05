@@ -1031,53 +1031,53 @@ h1 {
     border-radius: 8px;
 }
 
-/* edit_project.html: warm neutral form with forest-green accents */
-.edit-project-page .form-heading h1 {
+/* Edit pages: warm neutral form with forest-green accents */
+.edit-form-page .form-heading h1 {
     font-family: Georgia, "Times New Roman", serif;
     font-weight: 600;
     letter-spacing: -0.025em;
     color: #294D43;
 }
 
-.edit-project-page .page-description {
+.edit-form-page .page-description {
     color: #777E78;
 }
 
-.edit-project-page .project-form {
+.edit-form-page .project-form {
     background-color: #FAF9F5;
     border-color: #E7E2D8;
     box-shadow: 0 2px 8px rgba(41, 77, 67, 0.06);
 }
 
-.edit-project-page .form-group label {
+.edit-form-page .form-group label {
     color: #405C4D;
 }
 
-.edit-project-page .form-group input,
-.edit-project-page .form-group textarea,
-.edit-project-page .form-group select {
+.edit-form-page .form-group input,
+.edit-form-page .form-group textarea,
+.edit-form-page .form-group select {
     border-color: #D9D2C5;
     background-color: #FAF9F5;
     color: #303631;
 }
 
-.edit-project-page .form-group input:focus,
-.edit-project-page .form-group textarea:focus,
-.edit-project-page .form-group select:focus {
+.edit-form-page .form-group input:focus,
+.edit-form-page .form-group textarea:focus,
+.edit-form-page .form-group select:focus {
     border-color: #294D43;
     box-shadow: 0 0 0 2px rgba(41, 77, 67, 0.12);
 }
 
-.edit-project-page .field-hint {
+.edit-form-page .field-hint {
     color: #777E78;
 }
 
-.edit-project-page .form-actions button[type="submit"] {
+.edit-form-page .form-actions button[type="submit"] {
     background-color: #294D43;
     color: #FFFFFF;
 }
 
-.edit-project-page .form-actions button[type="submit"]:hover {
+.edit-form-page .form-actions button[type="submit"]:hover {
     background-color: #203D35;
 }
 
