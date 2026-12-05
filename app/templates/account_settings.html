@@ -118,6 +118,7 @@
 </section>
 
 <script>
+    // Delete account form
     const showDeleteButton = document.getElementById("show-delete-form");
     const cancelDeleteButton = document.getElementById("cancel-delete");
     const deleteForm = document.getElementById("delete-account-form");
@@ -131,6 +132,22 @@
         deleteForm.reset();
         deleteForm.hidden = true;
         showDeleteButton.hidden = false;
+    });
+
+    // Change password form
+    const showPasswordButton = document.getElementById("show-password-form");
+    const cancelPasswordButton = document.getElementById("cancel-password-change");
+    const passwordForm = document.getElementById("change-password-form");
+
+    showPasswordButton.addEventListener("click", function () {
+        passwordForm.hidden = false;
+        showPasswordButton.hidden = true;
+    });
+
+    cancelPasswordButton.addEventListener("click", function () {
+        passwordForm.reset();
+        passwordForm.hidden = true;
+        showPasswordButton.hidden = false;
     });
 </script>
 </div>
