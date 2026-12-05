@@ -67,6 +67,37 @@ def test_project_detail_and_missing_project(logged_in_client, project):
     assert logged_in_client.get("/projects/999").status_code == 404
 
 
+def test_library_sorts_projects_and_keeps_general_first(
+    logged_in_client, app, user, collection
+):
+    with app.app_context():
+        alpha_collection = Collection(name="alpha", user_id=user)
+        zulu_collection = Collection(name="Zulu", user_id=user)
+        db.session.add_all([alpha_collection, zulu_collection])
+        db.session.flush()
+        db.session.add_all([
+            Project(
+                name="zebra",
+                user_id=user,
+                collection_id=collection,
+            ),
+            Project(
+                name="Apple",
+                user_id=user,
+                collection_id=collection,
+            ),
+        ])
+        db.session.commit()
+
+    response = logged_in_client.get("/library")
+    assert response.status_code == 200
+    html = response.get_data(as_text=True)
+
+    assert html.index("<h3>General</h3>") < html.index("<h3>alpha</h3>")
+    assert html.index("<h3>alpha</h3>") < html.index("<h3>Zulu</h3>")
+    assert html.index("Apple") < html.index("zebra")
+
+
 def test_edit_project(logged_in_client, app, project, collection):
     response = logged_in_client.post(
         f"/projects/{project}/edit",
