@@ -41,7 +41,7 @@ def create_app(test_config=None):
     @app.route("/")
     def home():
         if current_user.is_authenticated:
-            return redirect(url_for("auth.library"))
+            return redirect(url_for("auth.nook"))
         return redirect(url_for("auth.login"))
 
     @login_manager.user_loader

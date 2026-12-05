@@ -9,13 +9,13 @@
 <body>
     <header class="site-header">
         <nav class="navbar">
-            <a class="brand" href="{{ url_for('auth.library') if current_user.is_authenticated else url_for('auth.login') }}">
+            <a class="brand" href="{{ url_for('auth.nook') if current_user.is_authenticated else url_for('auth.login') }}">
                 The Nook
             </a>
 
             {% if current_user.is_authenticated %}
                 <div class="nav-links">
-                    <a href="{{ url_for('auth.library') }}">My Library</a>
+                    <a href="{{ url_for('auth.nook') }}">My Nook</a>
                     <a href="{{ url_for('auth.create_project') }}">New Project</a>
                     <a href="{{ url_for('auth.account_settings') }}">Account Settings</a>
                     <a href="{{ url_for('auth.logout') }}">Log Out</a>
