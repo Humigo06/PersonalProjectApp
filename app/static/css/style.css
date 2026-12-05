@@ -1347,6 +1347,10 @@ h1 {
     color: #294D43;
 }
 
+.account-settings-page .settings-section > p {
+    color: #777E78;
+}
+
 .account-settings-page .account-info p {
     color: #555F57;
 }
@@ -1401,6 +1405,73 @@ h1 {
 }
 
 .account-settings-page #cancel-delete:hover {
+    background-color: #DEDACF;
+}
+
+.account-settings-page #show-password-form,
+.account-settings-page .change-password-actions button[type="submit"] {
+    border: 1px solid #294D43;
+    border-radius: 6px;
+    background-color: #294D43;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.account-settings-page #show-password-form:hover,
+.account-settings-page .change-password-actions button[type="submit"]:hover {
+    background-color: #203D35;
+    border-color: #203D35;
+}
+
+.account-settings-page #change-password-form {
+    max-width: 450px;
+    margin-top: 20px;
+}
+
+.account-settings-page #change-password-form[hidden] {
+    display: none;
+}
+
+.account-settings-page #change-password-form label {
+    display: block;
+    margin-bottom: 6px;
+    color: #405C4D;
+    font-weight: 600;
+}
+
+.account-settings-page #change-password-form input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 16px;
+    border: 1px solid #D9D2C5;
+    border-radius: 6px;
+    background-color: #FAF9F5;
+    color: #303631;
+    box-sizing: border-box;
+}
+
+.account-settings-page #change-password-form input:focus {
+    outline: none;
+    border-color: #294D43;
+    box-shadow: 0 0 0 2px rgba(41, 77, 67, 0.12);
+}
+
+.account-settings-page .change-password-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.account-settings-page #cancel-password-change {
+    border: 1px solid #DDD8CC;
+    border-radius: 6px;
+    background-color: #EAE7DE;
+    color: #454C46;
+    font-weight: 600;
+}
+
+.account-settings-page #cancel-password-change:hover {
     background-color: #DEDACF;
 }
 

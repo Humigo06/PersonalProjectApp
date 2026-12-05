@@ -99,6 +99,38 @@ def delete_account():
     flash("Your account has been permanently deleted.", "success")
     return redirect(url_for("auth.login"))
 
+@auth.route("/account/change-password", methods=["POST"])
+@login_required
+def change_password():
+    current_password = request.form.get("current_password", "")
+    new_password = request.form.get("new_password", "")
+    confirm_password = request.form.get("confirm_password", "")
+
+    # Verify the current password
+    if not current_user.check_password(current_password):
+        flash("Your current password is incorrect.", "error")
+        return redirect(url_for("auth.account_settings"))
+
+    # Validate the new password
+    if len(new_password) < 8:
+        flash("Your new password must be at least 8 characters.", "error")
+        return redirect(url_for("auth.account_settings"))
+
+    if new_password != confirm_password:
+        flash("Your new passwords do not match.", "error")
+        return redirect(url_for("auth.account_settings"))
+
+    if current_user.check_password(new_password):
+        flash("Your new password must be different from your current password.", "error")
+        return redirect(url_for("auth.account_settings"))
+
+    # Save the new password
+    current_user.set_password(new_password)
+    db.session.commit()
+
+    flash("Your password was changed successfully!", "success")
+    return redirect(url_for("auth.account_settings"))
+
 @auth.route("/account")
 @login_required
 def account_settings():
