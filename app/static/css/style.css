@@ -1165,9 +1165,10 @@ h1 {
     width: 100%;
     max-width: 420px;
     padding: 32px;
-    background-color: white;
-    border: 1px solid #e1e4e8;
+    background-color: #FAF9F5;
+    border: 1px solid #E7E2D8;
     border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(41, 77, 67, 0.06);
 }
 
 .auth-heading {
@@ -1177,6 +1178,14 @@ h1 {
 
 .auth-heading h1 {
     margin-bottom: 6px;
+    color: #294D43;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+.auth-heading .page-description {
+    color: #777E78;
 }
 
 .auth-form {
@@ -1188,24 +1197,49 @@ h1 {
     margin-bottom: 20px;
 }
 
+.auth-form .form-group label {
+    color: #405C4D;
+}
+
+.auth-form .form-group input {
+    border-color: #D9D2C5;
+    background-color: #FAF9F5;
+    color: #303631;
+}
+
+.auth-form .form-group input:focus {
+    outline: none;
+    border-color: #294D43;
+    box-shadow: 0 0 0 2px rgba(41, 77, 67, 0.12);
+}
+
 .auth-submit {
     width: 100%;
     margin-top: 4px;
+    background-color: #294D43;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.auth-submit:hover {
+    background-color: #203D35;
 }
 
 .auth-switch {
     margin: 24px 0 0;
     text-align: center;
-    color: #697386;
+    color: #777E78;
     font-size: 0.9rem;
 }
 
 .auth-switch a {
+    color: #405C4D;
     font-weight: bold;
     text-decoration: none;
 }
 
 .auth-switch a:hover {
+    color: #203D35;
     text-decoration: underline;
 }
 
