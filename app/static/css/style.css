@@ -954,10 +954,168 @@ h1 {
     }
 }
 
-/* Responsive: max-width 450px */
 @media (max-width: 450px) {
     .auth-card {
         padding: 24px 20px;
     }
 }
 
+/* Project Hub - Warm Creative Workspace Preview */
+
+body {
+    background-color: #F5F2EA;
+    color: #303631;
+}
+
+.back-link {
+    color: #777E78;
+}
+
+.back-link:hover {
+    color: #294D43;
+}
+
+.detail-section {
+    background-color: #faf9f5;
+    border-color: #E7E2D8;
+    box-shadow: 0 2px 8px rgba(41, 77, 67, 0.04);
+}
+
+.detail-section h2 {
+    color: #35443B;
+}
+
+.detail-description {
+    color: #555F57;
+}
+
+.project-link {
+    background-color: #FFFEFA;
+    border-color: #E7E2D8;
+}
+
+.project-link summary:hover {
+    color: #294D43;
+}
+
+.progress-form textarea,
+.inline-edit-form textarea {
+    border-color: #DCDDD4;
+    background-color: #FFFEFA;
+}
+
+.progress-form textarea:focus,
+.inline-edit-form textarea:focus {
+    border-color: #294D43;
+    box-shadow: 0 0 0 2px rgba(41, 77, 67, 0.12);
+}
+
+.timeline-entry {
+    background-color: #FFFEFA;
+    border-color: #E7E2D8;
+}
+
+.progress-timeline::before {
+    background-color: #DDDCD2;
+}
+
+.timeline-entry::before {
+    background-color: #294D43;
+    border-color: #F5F2EA;
+}
+
+.system-update {
+    background-color: #F8F6F0;
+}
+
+.system-update::before {
+    background-color: #A5A69B;
+}
+
+.timeline-label {
+    background-color: #EAEDE6;
+    color: #46594C;
+}
+
+.system-update .timeline-label {
+    background-color: #EBE9E1;
+    color: #77766D;
+}
+
+.timeline-controls input {
+    accent-color: #294D43;
+}
+
+/* Project Hub - Button color palette */
+
+/* Primary buttons */
+.project-detail button:not(.button-danger),
+.project-detail .button-link {
+    background-color: #294D43;
+    color: #FFFFFF;
+    border: 1px solid #294D43;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.project-detail button:not(.button-danger):hover,
+.project-detail .button-link:hover {
+    background-color: #203D35;
+    border-color: #203D35;
+}
+
+/* Secondary and cancel buttons */
+.project-detail .cancel-edit,
+.project-detail .cancel-link-edit,
+.project-detail #cancel-link-form {
+    background-color: #EAE7DE;
+    color: #454C46;
+    border-color: #DDD8CC;
+}
+
+.project-detail .cancel-edit:hover,
+.project-detail .cancel-link-edit:hover,
+.project-detail #cancel-link-form:hover {
+    background-color: #DEDACF;
+}
+
+/* Destructive buttons */
+.project-detail .button-danger {
+    background-color: #B86F59;
+    color: #FFFFFF;
+    border: 1px solid #B86F59;
+}
+
+.project-detail .button-danger:hover {
+    background-color: #9F5C49;
+    border-color: #9F5C49;
+}
+
+/* Project Hub - Navigation */
+
+.site-header {
+    background-color: #294D43;
+    border-bottom: 1px solid #203D35;
+}
+
+.navbar {
+    background-color: transparent;
+}
+
+.brand {
+    color: #F5F2EA;
+    font-weight: 700;
+}
+
+.brand:hover {
+    color: #E4D8C5;
+}
+
+.nav-links a {
+    color: #E8E6DC;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: #FFFFFF;
+}
