@@ -3,7 +3,7 @@
 {% block title %}New Project | Project Hub{% endblock %}
 
 {% block content %}
-<div class="form-page">
+<div class="form-page warm-form-page">
     <a class="back-link" href="{{ url_for('auth.library') }}">
         &larr; Back to Library
     </a>
@@ -75,10 +75,10 @@
         </div>
 
         <div class="form-actions">
+            <button type="submit">Create Project</button>
             <a class="button-secondary" href="{{ url_for('auth.library') }}">
                 Cancel
             </a>
-            <button type="submit">Create Project</button>
         </div>
     </form>
 </div>
