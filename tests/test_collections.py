@@ -9,7 +9,7 @@ def test_create_collection(logged_in_client, app, user):
     )
 
     assert response.status_code == 302
-    assert response.headers["Location"].endswith("/library")
+    assert response.headers["Location"].endswith("/nook")
 
     with app.app_context():
         assert Collection.query.filter_by(
@@ -55,7 +55,7 @@ def test_edit_collection(logged_in_client, app, user):
     )
 
     assert response.status_code == 302
-    assert response.headers["Location"].endswith("/library")
+    assert response.headers["Location"].endswith("/nook")
 
     with app.app_context():
         assert db.session.get(Collection, normal_id).name == "Renamed"
@@ -69,7 +69,7 @@ def test_default_collection_cannot_be_deleted(
     )
 
     assert response.status_code == 302
-    assert response.headers["Location"].endswith("/library")
+    assert response.headers["Location"].endswith("/nook")
 
     with app.app_context():
         assert db.session.get(Collection, collection) is not None
@@ -100,4 +100,4 @@ def test_collection_with_project_cannot_be_deleted(
     )
 
     assert response.status_code == 302
-    assert response.headers["Location"].endswith("/library")
+    assert response.headers["Location"].endswith("/nook")

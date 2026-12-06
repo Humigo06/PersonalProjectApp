@@ -14,7 +14,7 @@ def test_create_project(logged_in_client, app, user, collection):
     )
 
     assert response.status_code == 302
-    assert response.headers["Location"].endswith("/library")
+    assert response.headers["Location"].endswith("/nook")
 
     with app.app_context():
         project = Project.query.filter_by(name="New Project").one()
@@ -67,7 +67,7 @@ def test_project_detail_and_missing_project(logged_in_client, project):
     assert logged_in_client.get("/projects/999").status_code == 404
 
 
-def test_library_sorts_projects_and_keeps_general_first(
+def test_nook_sorts_projects_and_keeps_general_first(
     logged_in_client, app, user, collection
 ):
     with app.app_context():
@@ -89,7 +89,7 @@ def test_library_sorts_projects_and_keeps_general_first(
         ])
         db.session.commit()
 
-    response = logged_in_client.get("/library")
+    response = logged_in_client.get("/nook")
     assert response.status_code == 200
     html = response.get_data(as_text=True)
 
@@ -123,7 +123,7 @@ def test_delete_project(logged_in_client, app, project):
     response = logged_in_client.post(f"/projects/{project}/delete")
 
     assert response.status_code == 302
-    assert response.headers["Location"].endswith("/library")
+    assert response.headers["Location"].endswith("/nook")
 
     with app.app_context():
         assert db.session.get(Project, project) is None
