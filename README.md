@@ -23,7 +23,7 @@ The Nook is a personal project organizer for keeping ideas and ongoing work in o
 
 ## Access
 
-The instructions below outline how to locally install the application. A hosted version is available at [The Nook](https://project-hub-155425294414.us-central1.run.app).
+The instructions below outline how to locally install the application. A hosted version is available at [The Nook](https://the-nook.cloud.run/login).
 
 ## Installation
 
